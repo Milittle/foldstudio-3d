@@ -1,0 +1,257 @@
+'use strict';
+// Stage 1: Analyze a Foldable Flight plane's YouTube tutorial directly with Gemini
+// multimodal video understanding, compile into our declarative plane.json DSL,
+// and self-verify/self-repair against fold.js + verify.js.
+const path = require('path');
+const { buildModel } = require('../engine/fold');
+const { verifyModel } = require('../engine/verify');
+const { writeJSON, log, httpFetch } = require('../util');
+
+const MODEL = process.env.GEMINI_ANALYSIS_MODEL || 'gemini-4-neon';
+const EXTRA_FALLBACKS = (process.env.GEMINI_FALLBACK_MODELS || 'gemini-3.8-flash,gemini-3.5-flash,gemini-2.5-flash')
+  .split(',').map(s => s.trim()).filter(Boolean);
+const FALLBACK_MODELS = [MODEL, ...EXTRA_FALLBACKS].filter((v, i, a) => a.indexOf(v) === i);
+const THINKING_LEVEL = process.env.GEMINI_THINKING_LEVEL || 'low';
+
+function useOpenAIText() {
+  const mode = (process.env.TEXT_PROVIDER || 'auto').toLowerCase();
+  if (mode === 'gemini') return false;
+  if (mode === 'openai') return true;
+  return !!process.env.OPENAI_API_KEY;
+}
+
+async function callOpenAI(messages, { model } = {}) {
+  const key = process.env.OPENAI_API_KEY;
+  if (!key) throw Error('OPENAI_API_KEY is not set');
+  const base = (process.env.OPENAI_BASE_URL || 'https://open.bigmodel.cn/api/coding/paas/v4').replace(/\/+$/, '');
+  const m = model || process.env.OPENAI_MODEL || 'glm-5.4';
+  const url = `${base}/chat/completions`;
+  let lastErr = null;
+  for (let retry = 1; retry <= 3; retry++) {
+    try {
+      const res = await httpFetch(url, {
+        method: 'POST',
+        headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: m,
+          messages,
+          temperature: 0.2,
+          response_format: { type: 'json_object' },
+        }),
+        timeoutSec: 120,
+      });
+      const data = res.json();
+      if (res.ok && !data.error) {
+        const text = data.choices?.[0]?.message?.content;
+        if (!text) throw Error('Empty response from ' + m);
+        return JSON.parse(text.replace(/^```json\s*|\s*```$/g, '').trim());
+      }
+      const code = data.error?.code || res.status;
+      lastErr = Error(`OpenAI (${m}) HTTP ${code}: ` + JSON.stringify(data.error || data).slice(0, 260));
+      if (code === 429 || code === 500 || code === 503) {
+        log('openai retry', `${m} (${code})`, `wait ${retry * 4}s`);
+        await new Promise(r => setTimeout(r, retry * 4000));
+        continue;
+      }
+      throw lastErr;
+    } catch (err) {
+      lastErr = err;
+      if (retry < 3) {
+        log('openai retry', `${m} (${err.message.slice(0, 60)})`, `wait ${retry * 3}s`);
+        await new Promise(r => setTimeout(r, retry * 3000));
+      }
+    }
+  }
+  throw lastErr;
+}
+
+async function callTextModel(prompt) {
+  if (useOpenAIText()) {
+    const m = process.env.OPENAI_MODEL || 'glm-5.4';
+    log('text', `provider=openai model=${m}`);
+    return callOpenAI([{ role: 'user', content: prompt }]);
+  }
+  return callGemini([{ role: 'user', parts: [{ text: prompt }] }]);
+}
+
+const DSL_SPEC = `
+You are an expert origami geometer. Watch this paper airplane folding video carefully and output a valid JSON object matching the FoldStudio declarative plane DSL.
+
+COORDINATE SYSTEM (millimetres):
+- Origin (0, 0) is the middle of the TOP edge of the flat sheet.
+- +x points RIGHT, +y points DOWN toward the tail, +z points toward the viewer.
+- The flat sheet spans x in [-h, h], y in [0, H] where h = W / 2.
+- Use paper: [210, 297] for A4 (or [216, 279] if the plane specifically requires US Letter).
+- You may define algebraic helper constants in "vars" using expressions over W, H, h, sqrt, sin, cos, tan, abs, min, max, hypot, PI.
+- Every point [x, y] can use numbers or expression strings referencing W, H, h, and vars (e.g. ["-h", "h"], ["a", "H"]).
+
+SUPPORTED STEP OPS (in "steps" array):
+1. {"id":"...", "op":"fold", "line":[[x1,y1],[x2,y2]], "move":[mx,my], "dir":"valley"|"mountain", "only":[...], "except":[...]}
+   - Splits the paper along line A->B. The side containing "move" folds 180 deg onto the other side.
+   - "move" MUST lie strictly on the moving side (never on the fold line) and inside existing paper material.
+   - Optional "only" / "except" filter which previously tagged layers move.
+2. {"id":"...", "op":"unfold", "of":"<previous fold id>"}
+   - Unfolds the immediately preceding fold (leaves a visible crease).
+3. {"id":"...", "op":"flip"}
+   - Turns the paper over left-to-right (in flat stage) or flips the camera to the other side (in 3D wing stage).
+4. {"id":"...", "op":"turn", "angle":180}
+   - Rotates the paper in the table plane (flat stage only).
+5. {"id":"...", "op":"half", "line":[[0,0],[0,"H"]], "move":["-h","H-20"], "dir":"mountain"|"valley"}
+   - Folds the entire plane in half along the spine. Must happen ONCE before any "reverse" or "wing" step.
+   - Note: after "half" with move=["-h", ...] and dir="mountain", the plane lies on the RIGHT side (x >= 0) with the spine along x = 0.
+6. {"id":"...", "op":"reverse", "line":[[x1,y1],[x2,y2]], "move":[mx,my], "kind":"inside"|"outside"}
+   - Inside or outside reverse fold (e.g., nose tuck). Must come AFTER "half" and BEFORE "wing".
+7. {"id":"...", "op":"wing", "line":[[x1,y1],[x2,y2]], "move":[mx,my], "side":"near"|"far"|"both", "angle":180, "final":85}
+   - Folds a wing or winglet. For symmetric left/right wings:
+     First fold near wing: {"id":"wing1","op":"wing","line":[[22,0],[22,"H"]],"move":["h","H-20"],"side":"near","angle":180,"final":85}
+     Then flip:            {"id":"flip","op":"flip"}
+     Then fold other wing: {"id":"wing2","op":"wing","of":"wing1","side":"near","angle":180}
+   - For winglets, define a second wing hinge whose "move" point lies inside the wing flap, then reuse it with "of" on the other side, or use "side":"both" with "angle":90,"final":90.
+8. {"id":"...", "op":"spread"}
+   - Opens all wings/winglets to their "final" flight dihedral angles. Always the LAST step.
+
+WORKED EXAMPLE (Classic Dart):
+{
+  "slug": "classic-dart",
+  "name": "Classic Dart",
+  "zhName": "经典飞镖机",
+  "type": "Dart",
+  "paper": [210, 297],
+  "vars": { "k": "h * 0.41421356" },
+  "steps": [
+    { "id": "center", "op": "fold", "line": [[0, 0], [0, "H"]], "move": ["-h", "H/2"], "dir": "valley" },
+    { "id": "open", "op": "unfold", "of": "center" },
+    { "id": "tl", "op": "fold", "line": [[0, 0], ["-h", "h"]], "move": ["-h", 0], "dir": "valley" },
+    { "id": "tr", "op": "fold", "line": [[0, 0], ["h", "h"]], "move": ["h", 0], "dir": "valley" },
+    { "id": "nl", "op": "fold", "line": [[0, 0], ["-h", "h/0.41421356"]], "move": ["-h", "h"], "dir": "valley" },
+    { "id": "nr", "op": "fold", "line": [[0, 0], ["h", "h/0.41421356"]], "move": ["h", "h"], "dir": "valley" },
+    { "id": "body", "op": "half", "line": [[0, 0], [0, "H"]], "move": ["-h", "H - 20"], "dir": "mountain" },
+    { "id": "wing1", "op": "wing", "line": [[22, 0], [22, "H"]], "move": ["h", "H - 20"], "side": "near", "angle": 180, "final": 88 },
+    { "id": "flip", "op": "flip" },
+    { "id": "wing2", "op": "wing", "of": "wing1", "side": "near", "angle": 180 },
+    { "id": "spread", "op": "spread" }
+  ]
+}
+
+CRITICAL RULES:
+- Never use reserved step ids: "hero", "ready", "glide".
+- Every step id must be short, lowercase alphanumeric (e.g. center, open, tl, tr, down, lock, body, wing1, flip, wing2, spread).
+- Double check geometry: when folding top-left corner to center line, line is [[0,0],[-h,h]], move is [-h,0].
+- Double check that after "half" (with move=[-h, H-20]), all material has x >= 0, so wing hinge lines and move points MUST have x >= 0!
+- Output ONLY valid JSON matching the schema above. No markdown fences.
+`.trim();
+
+async function callGemini(contents, { model } = {}) {
+  const key = process.env.GEMINI_API_KEY;
+  if (!key) throw Error('GEMINI_API_KEY is not set');
+  const candidates = model ? [model] : FALLBACK_MODELS;
+  let lastErr = null;
+  for (const m of candidates) {
+    for (let retry = 1; retry <= 2; retry++) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`;
+      let res, data;
+      const generationConfig = { responseMimeType: 'application/json', temperature: 0.2 };
+      if (/^gemini-4/.test(m)) generationConfig.thinkingConfig = { thinkingLevel: THINKING_LEVEL };
+      try {
+        res = await httpFetch(url, {
+          method: 'POST',
+          headers: { 'x-goog-api-key': key, 'content-type': 'application/json' },
+          body: JSON.stringify({ contents, generationConfig }),
+          timeoutSec: 110,
+        });
+        data = res.json();
+      } catch (netErr) {
+        lastErr = Error(`Gemini (${m}) network error: ${netErr.message}`);
+        log('gemini retry', `${m} (${netErr.message.slice(0, 60)})`, 'wait 3s');
+        await new Promise(r => setTimeout(r, 3000));
+        continue;
+      }
+      if (res.ok && !data.error) {
+        const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!text) throw Error('Empty response from Gemini');
+        return JSON.parse(text.replace(/^```json\s*|\s*```$/g, '').trim());
+      }
+      const code = data.error?.code || res.status;
+      lastErr = Error(`Gemini (${m}) HTTP ${code}: ` + JSON.stringify(data.error || data).slice(0, 260));
+      if (code === 503 || code === 429 || code === 500) {
+        const wait = code === 429 ? retry * 6000 : retry * 3000;
+        log('gemini retry', `${m} (${code})`, `wait ${wait / 1000}s`);
+        await new Promise(r => setTimeout(r, wait));
+        continue;
+      }
+      break;
+    }
+    log('gemini fallback', `switching from ${m}...`);
+  }
+  throw lastErr;
+}
+
+async function analyzePlane(plane, dir, { maxAttempts = 3 } = {}) {
+  if (!plane.video) throw Error('Plane has no video URL: ' + plane.slug);
+  log('analyze', plane.slug, '<-', plane.video);
+
+  const userPrompt = `${DSL_SPEC}
+
+PLANE METADATA:
+- slug: ${plane.slug}
+- name: ${plane.title}
+- type: ${plane.type || 'Glider'}
+- description: ${plane.description || ''}
+- paper: ${plane.paper?.a4 ? 'A4 [210, 297]' : 'US Letter [216, 279]'}
+
+Watch the video and produce the accurate plane.json for "${plane.title}".`;
+
+  const history = [
+    {
+      role: 'user',
+      parts: [
+        { fileData: { fileUri: plane.video, mimeType: 'video/mp4' } },
+        { text: userPrompt },
+      ],
+    },
+  ];
+
+  let lastError = null;
+  let lastSpec = null;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    let spec;
+    if (attempt === 1 || !useOpenAIText()) {
+      log('analyze', `${plane.slug} attempt ${attempt}/${maxAttempts} (${MODEL})`);
+      spec = await callGemini(history);
+    } else {
+      const m = process.env.OPENAI_MODEL || 'glm-5.4';
+      log('analyze', `${plane.slug} repair ${attempt}/${maxAttempts} (openai:${m})`);
+      const repairPrompt = `${DSL_SPEC}\n\nPREVIOUS plane.json:\n${JSON.stringify(lastSpec, null, 1)}\n\nVALIDATION ERROR:\n${lastError}\n\nFix the exact step coordinates, move point, or layer filters so every fold selects real paper, preserves edge lengths, and produces valid wings. Return ONLY the full corrected plane.json.`;
+      spec = await callOpenAI([{ role: 'user', content: repairPrompt }]);
+    }
+    spec.slug = plane.slug;
+    spec.name = spec.name || plane.title;
+    spec.type = spec.type || plane.type || 'Glider';
+    lastSpec = spec;
+
+    try {
+      const model = buildModel(spec);
+      const report = verifyModel(model);
+      if (report.ok) {
+        writeJSON(path.join(dir, 'plane.json'), spec);
+        log('verified', plane.slug, JSON.stringify(report.stats));
+        return { spec, model, report };
+      }
+      lastError = 'Geometric verification failed:\n' + report.errors.join('\n');
+    } catch (err) {
+      lastError = 'Model build failed:\n' + err.message;
+    }
+
+    log('repair', plane.slug, lastError.split('\n')[0]);
+    history.push({ role: 'model', parts: [{ text: JSON.stringify(spec) }] });
+    history.push({
+      role: 'user',
+      parts: [{
+        text: `The JSON failed geometric validation:\n${lastError}\n\nFix the exact step coordinates, move point, or layer filters so every fold selects real paper, preserves edge lengths, and produces valid wings. Return the full corrected plane.json only.`,
+      }],
+    });
+  }
+  throw Error(`Failed to build valid geometry for ${plane.slug} after ${maxAttempts} attempts: ${lastError}`);
+}
+
+module.exports = { analyzePlane, callGemini, callOpenAI, callTextModel };

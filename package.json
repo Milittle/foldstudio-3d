@@ -1,0 +1,32 @@
+{
+  "name": "foldstudio-3d",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Automated 3D paper-airplane tutorial studio: turn folding videos into verified 3D origami models, narrated 1080p videos, and interactive web players.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Milittle/foldstudio-3d.git"
+  },
+  "keywords": [
+    "paper-airplane",
+    "origami",
+    "3d-rendering",
+    "video-generation",
+    "gemini",
+    "tts",
+    "ffmpeg"
+  ],
+  "type": "commonjs",
+  "bin": { "ff": "ff.js" },
+  "scripts": {
+    "start": "node ff.js start",
+    "test": "node test/engine.test.js",
+    "catalog": "node ff.js catalog",
+    "build": "node ff.js build"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1"
+  },
+  "engines": { "node": ">=22" }
+}

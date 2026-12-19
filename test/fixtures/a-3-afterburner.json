@@ -1,0 +1,196 @@
+{
+ "slug": "a-3-afterburner",
+ "name": "A-3 Afterburner",
+ "zhName": "A-3 加力燃烧室",
+ "type": "Jet",
+ "paper": [
+  216,
+  216
+ ],
+ "vars": {},
+ "steps": [
+  {
+   "id": "center",
+   "op": "fold",
+   "line": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     "H"
+    ]
+   ],
+   "move": [
+    "-h",
+    "H/2"
+   ],
+   "dir": "valley"
+  },
+  {
+   "id": "open",
+   "op": "unfold",
+   "of": "center"
+  },
+  {
+   "id": "tl",
+   "op": "fold",
+   "line": [
+    [
+     0,
+     0
+    ],
+    [
+     "-h",
+     "h"
+    ]
+   ],
+   "move": [
+    "-h",
+    0
+   ],
+   "dir": "valley"
+  },
+  {
+   "id": "tr",
+   "op": "fold",
+   "line": [
+    [
+     0,
+     0
+    ],
+    [
+     "h",
+     "h"
+    ]
+   ],
+   "move": [
+    "h",
+    0
+   ],
+   "dir": "valley"
+  },
+  {
+   "id": "nl",
+   "op": "fold",
+   "line": [
+    [
+     0,
+     0
+    ],
+    [
+     "-h",
+     "H * 0.85"
+    ]
+   ],
+   "move": [
+    "-h",
+    "h"
+   ],
+   "dir": "valley"
+  },
+  {
+   "id": "nr",
+   "op": "fold",
+   "line": [
+    [
+     0,
+     0
+    ],
+    [
+     "h",
+     "H * 0.85"
+    ]
+   ],
+   "move": [
+    "h",
+    "h"
+   ],
+   "dir": "valley"
+  },
+  {
+   "id": "body",
+   "op": "half",
+   "line": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     "H"
+    ]
+   ],
+   "move": [
+    "-h",
+    "H - 20"
+   ],
+   "dir": "mountain"
+  },
+  {
+   "id": "wing1",
+   "op": "wing",
+   "line": [
+    [
+     0,
+     0
+    ],
+    [
+     "h * 0.35",
+     "H"
+    ]
+   ],
+   "move": [
+    "h",
+    "H - 20"
+   ],
+   "side": "near",
+   "angle": 180,
+   "final": 85
+  },
+  {
+   "id": "wl1",
+   "op": "wing",
+   "line": [
+    [
+     "h * 0.82",
+     "H * 0.5"
+    ],
+    [
+     "h * 0.82",
+     "H"
+    ]
+   ],
+   "move": [
+    "h",
+    "H - 20"
+   ],
+   "side": "near",
+   "angle": 90,
+   "final": 90
+  },
+  {
+   "id": "flip",
+   "op": "flip"
+  },
+  {
+   "id": "wing2",
+   "op": "wing",
+   "of": "wing1",
+   "side": "near",
+   "angle": 180
+  },
+  {
+   "id": "wl2",
+   "op": "wing",
+   "of": "wl1",
+   "side": "near",
+   "angle": 90
+  },
+  {
+   "id": "spread",
+   "op": "spread"
+  }
+ ]
+}

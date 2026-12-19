@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>%%TITLE%% · FoldStudio 折纸飞行课</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e1e6e4;color:#142435;font:15px system-ui,"Microsoft YaHei",sans-serif}
+main{background:#f5f5ef;max-width:min(1540px,calc((100vh - 158px)*1.77778));margin:16px auto;box-shadow:0 10px 40px #12263812}
+canvas{display:block;width:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+footer{position:relative;background:#142435;color:#fff;padding:14px 3% 17px}
+nav,.timer,.group{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+nav{justify-content:space-between}.timer{flex-wrap:nowrap;gap:18px;margin-bottom:14px;font:13px Consolas,monospace}
+input{flex:1;min-width:60px;accent-color:#fc7449;cursor:pointer}
+button,select{font:inherit;font-size:14px;color:inherit;border:1px solid transparent;background:none;padding:7px 9px;cursor:pointer;border-radius:3px}
+button:hover,button:focus-visible,select:hover{background:#374858}button:disabled{opacity:.3;cursor:default}
+select{background:#142435;border-color:#516171}
+#go{background:#ff7244;color:#131e27;font-weight:700;min-width:76px}
+#go:hover{background:#ff966d}
+button[aria-pressed=true]{color:#ffc098;border-color:#e68157}button:focus-visible{outline:2px solid #ff8751}
+aside{color:#566877;font-size:13px;text-align:center;padding:12px 6px;letter-spacing:.2px}
+#hint{color:#fcca9a;font-size:13px}
+@media(max-aspect-ratio:5/4),(max-height:570px){main{max-width:100%;margin:0 auto}}
+@media(max-width:950px){nav,.group{gap:2px}button,select{font-size:13px;padding:6px}aside{font-size:12px}.timer{margin-bottom:8px}}
+</style>
+<main>
+<canvas id="stage" width="1920" height="1080" aria-label="三维折纸教程，拖动旋转，双击复位"></canvas>
+<footer>
+<div class="timer"><span id="now">00:00</span><input type="range" id="seek" min="0" step="0.01" value="0" aria-label="播放进度"><span id="total"></span></div>
+<nav>
+<div class="group">
+<button id="go">▶ 播放</button>
+<button id="prev">上一步</button><button id="next">下一步</button>
+<select id="chap" aria-label="步骤目录"></select>
+<button id="replay" title="从本步开头重新播放">重播本步</button>
+</div>
+<div class="group">
+<button id="hinge" title="暂停在纸张抬起时，拖动查看折痕两侧">看半折</button>
+<button id="pause" aria-pressed="false">每步暂停</button>
+<select id="rate" aria-label="播放速度"><option value=".5">0.5×</option><option value=".75">0.75×</option><option selected value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select>
+<button id="mute">静音</button><button id="reset">视角复位</button><button id="save">保存本帧</button>
+</div></nav><span id="hint" role="status"></span></footer>
+<aside>拖动旋转 · 滚轮缩放 · 按住 Shift 拖动平移 · 双击复位 · 空格播放 · 左右键切换步骤</aside>
+<audio id="audio" preload="auto" src="data:audio/mp4;base64,%%AUDIO%%"></audio>
+</main>
+<script>
+const module = { exports: {} };
+%%FOLD%%
+const { buildModel } = module.exports;
+%%SCENE%%
+const spec = %%PLANE%%;
+const lesson = %%LESSON%%;
+const model = buildModel(spec);
+const scene = createScene(lesson, model);
+const $ = id => document.getElementById(id);
+const { chapters, duration } = scene;
+const audio = $('audio'), stage = $('stage'), ctx = stage.getContext('2d');
+const fmt = t => [Math.floor(t / 60), Math.floor(t % 60)].map(v => ('0' + v).slice(-2)).join(':');
+$('seek').max = duration; $('total').textContent = fmt(duration);
+chapters.forEach((c, i) => $('chap').add(new Option(i ? String(i).padStart(2, '0') + '  ' + c.title : '片头 · ' + (lesson.name || spec.name), i)));
+let looking = false, view = {}, stop = false, last = -1, pending = null;
+const current = () => scene.at(audio.currentTime).chapter;
+function draw() {
+  const t = audio.currentTime, n = scene.at(t).chapter;
+  $('seek').value = t; $('now').textContent = fmt(t); $('chap').value = n;
+  $('prev').disabled = n === 0; $('next').disabled = n === chapters.length - 1;
+  $('go').textContent = audio.paused ? (audio.ended ? '▶ 重播' : pending !== null ? '▶ 继续' : '▶ 播放') : 'Ⅱ 暂停';
+  scene.draw(ctx, t, view); last = n;
+}
+function tick() {
+  if (!audio.paused) {
+    const n = current();
+    if (stop && last > 0 && n > last) {
+      const prev = last; audio.pause(); pending = n;
+      audio.currentTime = chapters[n].t - 0.065;
+      $('hint').textContent = '第 ' + prev + ' 步已完成，准备好后点击继续。';
+    }
+    draw();
+  }
+  requestAnimationFrame(tick);
+}
+function jump(t, reset = false) { looking = false; pending = null; $('hint').textContent = ''; if (reset) view = {}; audio.currentTime = Math.max(0, Math.min(duration, t)); draw(); }
+function play() { if (looking) { view = {}; looking = false; $('hint').textContent = ''; } if (pending !== null) jump(chapters[pending].t, true); if (audio.ended || audio.currentTime > duration - 0.01) jump(0, true); audio.play().catch(() => { $('hint').textContent = '浏览器无法播放内嵌音频，请使用 Chrome、Edge 或 Firefox 打开。'; }); }
+function toggle() { if (audio.paused) play(); else audio.pause(); }
+function step(d) { const k = current() + d; if (chapters[k]) jump(chapters[k].t, true); }
+$('go').onclick = toggle; $('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
+$('replay').onclick = () => { jump(chapters[current()].t, true); play(); };
+$('chap').onchange = e => jump(chapters[Number(e.target.value)].t, true);
+$('rate').onchange = e => audio.playbackRate = Number(e.target.value);
+$('hinge').onclick = () => {
+  const cur = scene.at(audio.currentTime);
+  const shot = scene.events.find(s => s.chapter === cur.chapter && model.byId[s.id]?.motion) || cur;
+  audio.pause(); jump(shot.t + 0.5 * shot.dur, true);
+  looking = true; $('hint').textContent = '拖动纸面查看不同角度。播放时恢复教学视角。';
+};
+$('mute').onclick = () => { audio.muted = !audio.muted; $('mute').textContent = audio.muted ? '开启声音' : '静音'; };
+$('pause').onclick = () => { stop = !stop; $('pause').setAttribute('aria-pressed', String(stop)); if (!stop) { pending = null; $('hint').textContent = ''; } };
+$('seek').oninput = e => jump(Number(e.target.value));
+$('reset').onclick = stage.ondblclick = () => { view = {}; draw(); };
+$('save').onclick = () => { const a = document.createElement('a'); a.href = stage.toDataURL('image/png'); a.download = (spec.slug || 'plane') + '-' + current() + '-' + Math.round(audio.currentTime * 10) + '.png'; a.click(); };
+let start;
+stage.onpointerdown = e => { stage.setPointerCapture(e.pointerId); start = { x: e.clientX, y: e.clientY, v: { ...view } }; };
+stage.onpointerup = stage.onpointercancel = () => start = null;
+stage.onpointermove = e => {
+  if (!start) return;
+  const dx = (e.clientX - start.x) * 1920 / stage.clientWidth, dy = (e.clientY - start.y) * 1920 / stage.clientWidth, v = start.v;
+  if (e.shiftKey) { view.x = (v.x || 0) + dx; view.y = (v.y || 0) + dy; }
+  else { view.az = (v.az || 0) + dx * 0.22; view.tilt = Math.min(77, Math.max(-77, (v.tilt || 0) - dy * 0.19)); }
+  draw();
+};
+stage.addEventListener('wheel', e => { e.preventDefault(); view.zoom = Math.max(0.45, Math.min(4, (view.zoom || 1) * Math.exp(-e.deltaY * 0.001))); draw(); }, { passive: false });
+window.addEventListener('keydown', e => {
+  if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT') return;
+  if (e.code === 'Space') { e.preventDefault(); toggle(); }
+  if (e.code === 'ArrowLeft') step(-1); if (e.code === 'ArrowRight') step(1);
+});
+for (const ev of ['play', 'pause', 'loadedmetadata', 'ended', 'seeked']) audio.addEventListener(ev, draw);
+draw(); tick();
+</script></html>

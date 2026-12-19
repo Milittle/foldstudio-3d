@@ -1,0 +1,2078 @@
+{
+ "source": "https://www.foldableflight.com/",
+ "fetched": "2026-12-18T13:39:32.875Z",
+ "count": 109,
+ "planes": [
+  {
+   "slug": "a-3-afterburner",
+   "title": "A-3 Afterburner",
+   "url": "https://www.foldableflight.com/planes/a-3-afterburner",
+   "video": "https://www.youtube.com/watch?v=B3kJ-ZZfoDw",
+   "designer": "Kyle Boyer",
+   "type": "Jet",
+   "difficulty": "Advanced",
+   "speed": 3,
+   "glide": 8,
+   "accuracy": 5,
+   "paper": {
+    "a4": false,
+    "usLetter": false
+   },
+   "description": "A-3 Afterburner uses brilliant origami to create a rounded engine at its rear.",
+   "image": "https://static.wixstatic.com/media/0641fb_05c354d377d64084a3840801c1e23aa6~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "aerodactyl",
+   "title": "AeroDactyl",
+   "url": "https://www.foldableflight.com/planes/aerodactyl",
+   "video": "https://www.youtube.com/watch?v=MrKwZkUQdww",
+   "designer": "Will Barron",
+   "type": "Stunt",
+   "difficulty": "Easy",
+   "speed": 3,
+   "glide": 6,
+   "accuracy": 3,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "AeroDactyl is easy to fold and it flaps as it flies!",
+   "image": "https://static.wixstatic.com/media/0641fb_c972bb72a6d8401e87cab5c38207f7dc~mv2.png",
+   "updated": "2026-04-09T18:29:51.149Z"
+  },
+  {
+   "slug": "aethon",
+   "title": "Aethon",
+   "url": "https://www.foldableflight.com/planes/aethon",
+   "video": "https://youtu.be/hvF6Pr9n9g4?si=CvwfPquA1_l_naLO&t=1013",
+   "designer": "Kyle Boyer",
+   "type": "Hybrid",
+   "difficulty": "Advanced",
+   "speed": 6,
+   "glide": 5,
+   "accuracy": 7,
+   "paper": {
+    "a4": false,
+    "usLetter": true
+   },
+   "description": "Aethon offers a nice balance of speed and gliding ability.",
+   "image": "https://static.wixstatic.com/media/0641fb_72f7812576884467bf7fe0ede6c374ec~mv2.png",
+   "updated": "2026-04-09T18:19:23.232Z"
+  },
+  {
+   "slug": "alkonost",
+   "title": "Alkonost",
+   "url": "https://www.foldableflight.com/planes/alkonost",
+   "video": "https://www.youtube.com/watch?v=5s5lDjritSA",
+   "designer": "Kyle Boyer",
+   "type": "Dart",
+   "difficulty": "Advanced",
+   "speed": 9,
+   "glide": 4,
+   "accuracy": 7,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Alkonost is hard to fold, but it can fly over 160 feet!",
+   "image": "https://static.wixstatic.com/media/0641fb_51c4f231b05446eba5e303047349183d~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "alpha-lock",
+   "title": "Alpha Lock",
+   "url": "https://www.foldableflight.com/planes/alpha-lock",
+   "video": "https://www.youtube.com/watch?v=tcMR-eyJVoI",
+   "designer": "Kyle Boyer",
+   "type": "Glider",
+   "difficulty": "Easy",
+   "speed": 4,
+   "glide": 8,
+   "accuracy": 5,
+   "paper": {
+    "a4": true,
+    "usLetter": false
+   },
+   "description": "Alpha Lock is easy to fold and it can fly extremely far!",
+   "image": "https://static.wixstatic.com/media/0641fb_4e4e004581834d45bfb9232fae1f6fa0~mv2.png",
+   "updated": "2026-04-09T18:19:23.232Z"
+  },
+  {
+   "slug": "arrowhead",
+   "title": "Arrowhead",
+   "url": "https://www.foldableflight.com/planes/arrowhead",
+   "video": "https://www.youtube.com/watch?v=3-IyNvisOcc",
+   "designer": "Kyle Boyer",
+   "type": "Dart",
+   "difficulty": "Easy",
+   "speed": 7,
+   "glide": 5,
+   "accuracy": 6,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Tutorials for Arrowhead have been viewed over 100 million times!",
+   "image": "https://static.wixstatic.com/media/0641fb_a2d1f16a1ddd43f9a25fbd685d3f62c3~mv2.png",
+   "updated": "2026-04-09T18:28:47.725Z"
+  },
+  {
+   "slug": "artemis",
+   "title": "Artemis",
+   "url": "https://www.foldableflight.com/planes/artemis",
+   "video": "https://youtu.be/3QvU986gX3A?si=5b3mm0UyQRac8nMg&t=52",
+   "designer": "Other",
+   "type": "Hybrid",
+   "difficulty": "Intermediate",
+   "speed": 6,
+   "glide": 6,
+   "accuracy": 9,
+   "paper": {
+    "a4": false,
+    "usLetter": true
+   },
+   "description": "Artemis, designed by Paper Base, features cool fins and flies well!",
+   "image": "https://static.wixstatic.com/media/0641fb_e5532cf23d8c42f19bc096f9663121ae~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "asteroid",
+   "title": "Asteroid",
+   "url": "https://www.foldableflight.com/planes/asteroid",
+   "video": "https://www.youtube.com/watch?v=Pu5zrlh6sCo",
+   "designer": "Kyle Boyer",
+   "type": "Hybrid",
+   "difficulty": "Advanced",
+   "speed": 5,
+   "glide": 6,
+   "accuracy": 3,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Asteroid uses clever origami to fold into its unique shape.",
+   "image": "https://static.wixstatic.com/media/0641fb_5d58e55015384605a133701c91e72f56~mv2.png",
+   "updated": "2026-04-09T18:19:23.232Z"
+  },
+  {
+   "slug": "astral",
+   "title": "Astral",
+   "url": "https://www.foldableflight.com/planes/astral",
+   "video": "https://www.youtube.com/watch?v=4e_p7rJs0eU",
+   "designer": "Kyle Boyer",
+   "type": "Hybrid",
+   "difficulty": "Intermediate",
+   "speed": 7,
+   "glide": 6,
+   "accuracy": 3,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Astral is fairly easy to fold and flies extremely far.",
+   "image": "https://static.wixstatic.com/media/0641fb_c67b584b08424c96a6a33e5031b53a90~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "atlas",
+   "title": "Atlas",
+   "url": "https://www.foldableflight.com/planes/atlas",
+   "video": "https://youtu.be/lfRFa-qEQbk?si=dXQFUHTXX93jW3bL",
+   "designer": "Kyle Boyer",
+   "type": "Glider",
+   "difficulty": "Very Easy",
+   "speed": 3,
+   "glide": 7,
+   "accuracy": 3,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Atlas is very easy to fold, and can perform aerobatic maneuvers!",
+   "image": "https://static.wixstatic.com/media/0641fb_972602dcc1ea4324b7754e6aaa55365c~mv2.png",
+   "updated": "2026-07-01T13:44:34.353Z"
+  },
+  {
+   "slug": "back-to-sender",
+   "title": "Back to Sender",
+   "url": "https://www.foldableflight.com/planes/back-to-sender",
+   "video": "https://youtu.be/A2m70ToKhnU?si=tvfd72oeRHT9iCx6&t=1459",
+   "designer": "Other",
+   "type": "Stunt",
+   "difficulty": "Intermediate",
+   "speed": 4,
+   "glide": 6,
+   "accuracy": 6,
+   "paper": {
+    "a4": false,
+    "usLetter": false
+   },
+   "description": "This plane is a great boomerang, designed by Aiden Dominguez.",
+   "image": "https://static.wixstatic.com/media/0641fb_e78f294f847a44b8b408835ccfde166f~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "ballista",
+   "title": "Ballista",
+   "url": "https://www.foldableflight.com/planes/ballista",
+   "video": "https://www.youtube.com/watch?v=Yru_dp0-_4M",
+   "designer": "Kyle Boyer",
+   "type": "Dart",
+   "difficulty": "Easy",
+   "speed": 10,
+   "glide": 2,
+   "accuracy": 7,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Ballista is the fastest plane on the site. Launch it with all your might!",
+   "image": "https://static.wixstatic.com/media/0641fb_296485ebfb03460f972ad3bdfedd06e7~mv2.png",
+   "updated": "2026-04-09T18:19:23.232Z"
+  },
+  {
+   "slug": "blitz",
+   "title": "Blitz",
+   "url": "https://www.foldableflight.com/planes/blitz",
+   "video": "https://youtu.be/DlihpW3SDQ8?si=gWRnwzibgaZXigob&t=338",
+   "designer": "Kyle Boyer",
+   "type": "Dart",
+   "difficulty": "Intermediate",
+   "speed": 9,
+   "glide": 3,
+   "accuracy": 7,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Blitz is capable of flying nearly 200 feet!",
+   "image": "https://static.wixstatic.com/media/fa4498_4a43f7dd4f624b76a3122074cbd8aa78~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "bomber",
+   "title": "Bomber",
+   "url": "https://www.foldableflight.com/planes/bomber",
+   "video": "https://www.youtube.com/watch?v=P-JZlEfIXyE",
+   "designer": "Kyle Boyer",
+   "type": "Stunt",
+   "difficulty": "Intermediate",
+   "speed": 4,
+   "glide": 8,
+   "accuracy": 4,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Bomber looks amazing and glides beautifully.",
+   "image": "https://static.wixstatic.com/media/0641fb_3c905f19c56f479b8ff1de8d95a49403~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "bosklapper",
+   "title": "Bosklapper",
+   "url": "https://www.foldableflight.com/planes/bosklapper",
+   "video": "https://youtu.be/JXTBROFFw-I?si=MamqOns_uQr947GM",
+   "designer": "Other",
+   "type": "Stunt",
+   "difficulty": "Easy",
+   "speed": 4,
+   "glide": 10,
+   "accuracy": 5,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Bosklapper is a brilliant airtime glider and boomerang!",
+   "image": "https://static.wixstatic.com/media/fa4498_353fa2201b2944a3ba133e18d4790497~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "brigand",
+   "title": "Brigand",
+   "url": "https://www.foldableflight.com/planes/brigand",
+   "video": "https://www.youtube.com/watch?v=x6EcB4Qq3Vs",
+   "designer": "Kyle Boyer",
+   "type": "Glider",
+   "difficulty": "Intermediate",
+   "speed": 3,
+   "glide": 7,
+   "accuracy": 4,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Throw Brigand high into the air and watch it fly a great distance!",
+   "image": "https://static.wixstatic.com/media/0641fb_a3c3d164ddac4cfc85b366d39413bfd9~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "challenger-alpha",
+   "title": "Challenger Alpha",
+   "url": "https://www.foldableflight.com/planes/challenger-alpha",
+   "video": "https://youtu.be/ymkgWfa4OO8",
+   "designer": "Other",
+   "type": "Jet",
+   "difficulty": "Advanced",
+   "speed": 8,
+   "glide": 4,
+   "accuracy": 6,
+   "paper": {
+    "a4": false,
+    "usLetter": false
+   },
+   "description": "Neal Rawat's Challenger Alpha is an epic jet that flies well!",
+   "image": "https://static.wixstatic.com/media/0641fb_70125d133d384bf0821eda96ef1e03a4~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "concorde",
+   "title": "Concorde",
+   "url": "https://www.foldableflight.com/planes/concorde",
+   "video": "https://www.youtube.com/watch?v=6KocmVqPow8",
+   "designer": "Other",
+   "type": "Jet",
+   "difficulty": "Easy",
+   "speed": 9,
+   "glide": 2,
+   "accuracy": 8,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Concorde is based on the classic dart, but has a few extra steps.",
+   "image": "https://static.wixstatic.com/media/0641fb_29e0a1a6414e499181fb021c2ec1f674~mv2.png",
+   "updated": "2026-04-09T18:19:23.232Z"
+  },
+  {
+   "slug": "corsair",
+   "title": "Corsair",
+   "url": "https://www.foldableflight.com/planes/corsair",
+   "video": "https://youtu.be/VviZ-HCrZ3w",
+   "designer": "Kyle Boyer",
+   "type": "Glider",
+   "difficulty": "Intermediate",
+   "speed": 4,
+   "glide": 6,
+   "accuracy": 4,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Corsair is great for indoor and outdoor flying!",
+   "image": "https://static.wixstatic.com/media/0641fb_5d0fa7a026a44a0b9c3cb0c8e1a46edd~mv2.png",
+   "updated": "2026-05-01T14:32:54.974Z"
+  },
+  {
+   "slug": "crossbow",
+   "title": "Crossbow",
+   "url": "https://www.foldableflight.com/planes/crossbow",
+   "video": "https://youtu.be/ezxPcf_Efrk?si=UrB-XHJpOHTCwTd3",
+   "designer": "Kyle Boyer",
+   "type": "Dart",
+   "difficulty": "Intermediate",
+   "speed": 7,
+   "glide": 5,
+   "accuracy": 7,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Crossbow is inspired by Arrowhead and flies even farther!",
+   "image": "https://static.wixstatic.com/media/fa4498_4b900a52302943a1a5da89a575ccd075~mv2.png",
+   "updated": "2026-04-09T18:19:23.232Z"
+  },
+  {
+   "slug": "cub",
+   "title": "Cub",
+   "url": "https://www.foldableflight.com/planes/cub",
+   "video": "https://youtu.be/LgPYOgO2uQ8?si=cnrMb-jXsEv-2282",
+   "designer": "Julian Chee",
+   "type": "Glider",
+   "difficulty": "Intermediate",
+   "speed": 5,
+   "glide": 10,
+   "accuracy": 5,
+   "paper": {
+    "a4": true,
+    "usLetter": false
+   },
+   "description": "Cub is the prototype for the world record breaking design, CHEEtah!",
+   "image": "https://static.wixstatic.com/media/0641fb_aa040a837d714b87bce9ef08fc06cacd~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "dagger",
+   "title": "Dagger",
+   "url": "https://www.foldableflight.com/planes/dagger",
+   "video": "https://www.youtube.com/watch?v=oCa6vLT7HPE",
+   "designer": "Kyle Boyer",
+   "type": "Dart",
+   "difficulty": "Intermediate",
+   "speed": 9,
+   "glide": 4,
+   "accuracy": 8,
+   "paper": {
+    "a4": false,
+    "usLetter": true
+   },
+   "description": "Dagger is very fast and it flies very, very far!",
+   "image": "https://static.wixstatic.com/media/0641fb_2e28424574224f7f9c553c75cde6d4a9~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "destiny",
+   "title": "Destiny",
+   "url": "https://www.foldableflight.com/planes/destiny",
+   "video": "https://youtu.be/BozE3e4ZJ5c?si=eslJfQ7j3uHIuuJF&t=81",
+   "designer": "Other",
+   "type": "Hybrid",
+   "difficulty": "Intermediate",
+   "speed": 6,
+   "glide": 6,
+   "accuracy": 6,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Destiny is brilliantly designed by Zhang Renjie.",
+   "image": "https://static.wixstatic.com/media/fa4498_8500af15083a482a903eb22677b42efd~mv2.png",
+   "updated": "2026-04-09T18:19:23.232Z"
+  },
+  {
+   "slug": "diamond-",
+   "title": "Diamond Head",
+   "url": "https://www.foldableflight.com/planes/diamond-",
+   "video": "https://youtu.be/h5FAyKo3GvY?si=P3wVMWLvFEbFJjPf&t=56",
+   "designer": "Will Barron",
+   "type": "Stunt",
+   "difficulty": "Easy",
+   "speed": 4,
+   "glide": 7,
+   "accuracy": 7,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Diamond Head can be folded as a traditional glider or as a boomerang.",
+   "image": "https://static.wixstatic.com/media/fa4498_50ed4eb036f44913a22f8ed57261e3ab~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "double-take",
+   "title": "Double Take",
+   "url": "https://www.foldableflight.com/planes/double-take",
+   "video": "https://www.youtube.com/watch?v=v4I6ebitwXk",
+   "designer": "Kyle Boyer",
+   "type": "Glider",
+   "difficulty": "Easy",
+   "speed": 2,
+   "glide": 7,
+   "accuracy": 5,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Double Take may look strange, but it still flies well.",
+   "image": "https://static.wixstatic.com/media/0641fb_040f7f7c002b48c8886826b38418847e~mv2.png",
+   "updated": "2026-04-09T18:19:23.232Z"
+  },
+  {
+   "slug": "dreadnought",
+   "title": "Dreadnought",
+   "url": "https://www.foldableflight.com/planes/dreadnought",
+   "video": "https://youtu.be/WewJcPw8VOk",
+   "designer": "Kyle Boyer",
+   "type": "Jet",
+   "difficulty": "Easy",
+   "speed": 9,
+   "glide": 2,
+   "accuracy": 8,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Dreadnought is an asymmetrical jet that flies over 100 feet!",
+   "image": "https://static.wixstatic.com/media/0641fb_58677984e2b2404aac806c5351ef6e24~mv2.png",
+   "updated": "2026-05-01T13:57:07.354Z"
+  },
+  {
+   "slug": "durandal",
+   "title": "Durandal",
+   "url": "https://www.foldableflight.com/planes/durandal",
+   "video": "https://www.youtube.com/watch?v=cSuJdtpeHCA",
+   "designer": "Kyle Boyer",
+   "type": "Jet",
+   "difficulty": "Expert",
+   "speed": 8,
+   "glide": 3,
+   "accuracy": 7,
+   "paper": {
+    "a4": false,
+    "usLetter": false
+   },
+   "description": "Durandal is very difficult to fold, but it looks amazing and flies well too!",
+   "image": "https://static.wixstatic.com/media/0641fb_603b810566644015bc493e2a2cfaac19~mv2.png",
+   "updated": "2026-04-09T18:19:23.232Z"
+  },
+  {
+   "slug": "eclipse",
+   "title": "Eclipse",
+   "url": "https://www.foldableflight.com/planes/eclipse",
+   "video": "https://www.youtube.com/watch?v=8MNgFpROVNk",
+   "designer": "Kyle Boyer",
+   "type": "Glider",
+   "difficulty": "Expert",
+   "speed": 2,
+   "glide": 4,
+   "accuracy": 5,
+   "paper": {
+    "a4": false,
+    "usLetter": false
+   },
+   "description": "Eclipse is an origami masterpiece, but it's very difficult to fold!",
+   "image": "https://static.wixstatic.com/media/0641fb_78fd50b5f4b240efb2930e8479f5374c~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "elanus",
+   "title": "Elanus",
+   "url": "https://www.foldableflight.com/planes/elanus",
+   "video": "https://www.youtube.com/watch?v=Fs2nzgmzpEA",
+   "designer": "Kyle Boyer",
+   "type": "Glider",
+   "difficulty": "Advanced",
+   "speed": 3,
+   "glide": 10,
+   "accuracy": 3,
+   "paper": {
+    "a4": false,
+    "usLetter": true
+   },
+   "description": "Elanus is one of the best gliders you will ever fold!",
+   "image": "https://static.wixstatic.com/media/0641fb_8af38b98bcde4876b1a8823e99dcfb19~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "elexi",
+   "title": "Elexi",
+   "url": "https://www.foldableflight.com/planes/elexi",
+   "video": "https://youtu.be/2Wox0baDgS8?si=wBENSdEMuuJKxjuf&t=29",
+   "designer": "Other",
+   "type": "Jet",
+   "difficulty": "Advanced",
+   "speed": 7,
+   "glide": 5,
+   "accuracy": 7,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Elexi is designed by jet-specialist Aleks Karlsen!",
+   "image": "https://static.wixstatic.com/media/fa4498_07b97e45f62b4d7ea204183671825b82~mv2.png",
+   "updated": "2026-04-09T18:19:23.232Z"
+  },
+  {
+   "slug": "ember",
+   "title": "Ember",
+   "url": "https://www.foldableflight.com/planes/ember",
+   "video": "https://youtu.be/hvF6Pr9n9g4?si=ShHEKfNw4ngZJxVk&t=92",
+   "designer": "Kyle Boyer",
+   "type": "Hybrid",
+   "difficulty": "Intermediate",
+   "speed": 4,
+   "glide": 8,
+   "accuracy": 5,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Ember is a hybrid that boasts an incredible glide ratio.",
+   "image": "https://static.wixstatic.com/media/0641fb_e617a807ce524ec7ae605189822c13e3~mv2.png",
+   "updated": "2026-04-09T18:19:23.232Z"
+  },
+  {
+   "slug": "emperion-one",
+   "title": "Emperion One",
+   "url": "https://www.foldableflight.com/planes/emperion-one",
+   "video": "https://youtu.be/R9R6_vHIJxw?si=paqCrW8j0Avwuznr&t=112",
+   "designer": "Kyle Boyer",
+   "type": "Glider",
+   "difficulty": "Intermediate",
+   "speed": 3,
+   "glide": 8,
+   "accuracy": 6,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Emperion One is a great glider with and without the PowerUp motors!",
+   "image": "https://static.wixstatic.com/media/0641fb_4171c2e7a876464f9614e1c2617e8fb8~mv2.png",
+   "updated": "2026-04-09T18:19:23.232Z"
+  },
+  {
+   "slug": "envoy",
+   "title": "Envoy",
+   "url": "https://www.foldableflight.com/planes/envoy",
+   "video": "https://youtu.be/zPnqPZY9hKM",
+   "designer": "Kyle Boyer",
+   "type": "Glider",
+   "difficulty": "Intermediate",
+   "speed": 3,
+   "glide": 8,
+   "accuracy": 4,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Envoy is a slow, graceful glider with very large wings.",
+   "image": "https://static.wixstatic.com/media/0641fb_1375022f875e4ccfafae99200f7b20e4~mv2.png",
+   "updated": "2026-11-09T19:11:46.809Z"
+  },
+  {
+   "slug": "f-102-delta",
+   "title": "F-102 Delta",
+   "url": "https://www.foldableflight.com/planes/f-102-delta",
+   "video": "https://www.youtube.com/watch?v=kf_oT6uuhIU",
+   "designer": "Michael LaFosse",
+   "type": "Jet",
+   "difficulty": "Advanced",
+   "speed": 7,
+   "glide": 5,
+   "accuracy": 3,
+   "paper": {
+    "a4": false,
+    "usLetter": false
+   },
+   "description": "F-102 Delta is a beautiful origami jet designed by Michael LaFosse.",
+   "image": "https://static.wixstatic.com/media/0641fb_bbded55e0ecc489bad2f3429c82703e0~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "f-11d-blackwing",
+   "title": "F-11d BlackWing",
+   "url": "https://www.foldableflight.com/planes/f-11d-blackwing",
+   "video": "https://youtu.be/sKWUpXumnUw?si=NEf86TCsoKT94UBB&t=39",
+   "designer": "Evan Brus",
+   "type": "Glider",
+   "difficulty": "Intermediate",
+   "speed": 4,
+   "glide": 7,
+   "accuracy": 5,
+   "paper": {
+    "a4": false,
+    "usLetter": false
+   },
+   "description": "F-11d BlackWing is Evan Brus's best known design!",
+   "image": "https://static.wixstatic.com/media/fa4498_124eeabffe624731b6a5c8c9b0d4b950~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "f-14-tomcat",
+   "title": "F-14 Tomcat",
+   "url": "https://www.foldableflight.com/planes/f-14-tomcat",
+   "video": "https://www.youtube.com/watch?v=bduZKnrxCIA",
+   "designer": "Michael LaFosse",
+   "type": "Jet",
+   "difficulty": "Advanced",
+   "speed": 4,
+   "glide": 6,
+   "accuracy": 4,
+   "paper": {
+    "a4": false,
+    "usLetter": false
+   },
+   "description": "Designed by Michael LaFosse, F-14 Tomcat is truly iconic!",
+   "image": "https://static.wixstatic.com/media/0641fb_be28ed0dbdd743b5bc47191557008844~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "f-21-tigershrike",
+   "title": "F-21 TigerShrike",
+   "url": "https://www.foldableflight.com/planes/f-21-tigershrike",
+   "video": "https://www.youtube.com/watch?v=4cvwyhBpqRw",
+   "designer": "Evan Brus",
+   "type": "Jet",
+   "difficulty": "Advanced",
+   "speed": 5,
+   "glide": 5,
+   "accuracy": 4,
+   "paper": {
+    "a4": false,
+    "usLetter": false
+   },
+   "description": "F-21 TigerShrike uses clever folding and cutting to arrive at its shape.",
+   "image": "https://static.wixstatic.com/media/0641fb_5cb7392aec59497fb0ea7fe5ef1bb40e~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "firefly-5",
+   "title": "Firefly 5",
+   "url": "https://www.foldableflight.com/planes/firefly-5",
+   "video": "https://youtu.be/0tR7dlqDu3E",
+   "designer": "Wang Chenghao",
+   "type": "Glider",
+   "difficulty": "Intermediate",
+   "speed": 5,
+   "glide": 10,
+   "accuracy": 4,
+   "paper": {
+    "a4": true,
+    "usLetter": false
+   },
+   "description": "This World Record prototype can fly over 300 feet!!!",
+   "image": "https://static.wixstatic.com/media/0641fb_ace6fd12e6e04c0899c108cc0f5ec324~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "firestrike",
+   "title": "Firestrike",
+   "url": "https://www.foldableflight.com/planes/firestrike",
+   "video": "https://www.youtube.com/watch?v=YbZwUS1xGRI",
+   "designer": "Kyle Boyer",
+   "type": "Hybrid",
+   "difficulty": "Advanced",
+   "speed": 6,
+   "glide": 6,
+   "accuracy": 7,
+   "paper": {
+    "a4": false,
+    "usLetter": true
+   },
+   "description": "Firestrike features a unique folding sequence to create its awesome fins!",
+   "image": "https://static.wixstatic.com/media/0641fb_0bc7ef04993f409fa8b4d46c218b9ceb~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "flare",
+   "title": "Flare (Glider Version)",
+   "url": "https://www.foldableflight.com/planes/flare",
+   "video": "https://youtu.be/fpQFSKh0DUg?si=3RbAqAOyWJcd1Mf3&t=74",
+   "designer": "Kyle Boyer",
+   "type": "Glider",
+   "difficulty": "Easy",
+   "speed": 5,
+   "glide": 6,
+   "accuracy": 4,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Flare is relatively easy to fold and flies nicely!",
+   "image": "https://static.wixstatic.com/media/0641fb_d2ae68ea644a4e3b9037dcb375b33bb5~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "fork-wing",
+   "title": "Fork-Wing",
+   "url": "https://www.foldableflight.com/planes/fork-wing",
+   "video": "https://www.youtube.com/watch?v=2QRFYDVziuQ",
+   "designer": "Other",
+   "type": "Jet",
+   "difficulty": "Intermediate",
+   "speed": 9,
+   "glide": 3,
+   "accuracy": 7,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Designed by Ian Zhou, Fork-Wing is a Grand Prize Winner of our contest!",
+   "image": "https://static.wixstatic.com/media/0641fb_5c99ac5505eb439aa17d2156f67094ef~mv2.png",
+   "updated": "2026-04-09T18:19:23.232Z"
+  },
+  {
+   "slug": "ghost-bat",
+   "title": "Ghost Bat",
+   "url": "https://www.foldableflight.com/planes/ghost-bat",
+   "video": "https://www.youtube.com/watch?v=1F6DNqXTW9A",
+   "designer": "Kyle Boyer",
+   "type": "Stunt",
+   "difficulty": "Intermediate",
+   "speed": 3,
+   "glide": 7,
+   "accuracy": 3,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Ghost Bat flaps as it flies while also boasting a great glide ratio.",
+   "image": "https://static.wixstatic.com/media/0641fb_7fa9c523d1974dd49100f1f73db3f9c9~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "gremlin",
+   "title": "Gremlin",
+   "url": "https://www.foldableflight.com/planes/gremlin",
+   "video": "https://youtu.be/Cc3-E6BFxC0?si=6TkySeLolJ5y_jv-",
+   "designer": "Will Barron",
+   "type": "Dart",
+   "difficulty": "Intermediate",
+   "speed": 7,
+   "glide": 7,
+   "accuracy": 6,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Gremlin is relatively easy to fold and flies quite well.",
+   "image": "https://static.wixstatic.com/media/fa4498_9a1baf74a5ae4af784017f32c460e19d~mv2.png",
+   "updated": "2026-04-09T18:19:23.232Z"
+  },
+  {
+   "slug": "guardian",
+   "title": "Guardian",
+   "url": "https://www.foldableflight.com/planes/guardian",
+   "video": "https://youtu.be/rQ8i54TpONY?si=wbfxSw-OhXBnTtTP&t=491",
+   "designer": "Kyle Boyer",
+   "type": "Dart",
+   "difficulty": "Intermediate",
+   "speed": 7,
+   "glide": 5,
+   "accuracy": 5,
+   "paper": {
+    "a4": false,
+    "usLetter": true
+   },
+   "description": "Guardian is an excellent dart that flies really far!",
+   "image": "https://static.wixstatic.com/media/0641fb_b833f76f1d7e4afca180902d608c93ca~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "halo",
+   "title": "Halo",
+   "url": "https://www.foldableflight.com/planes/halo",
+   "video": "https://youtu.be/Vvpz4aHypGI?si=BL_S5wYyq0fRDRcs&t=44",
+   "designer": "Will Barron",
+   "type": "Glider",
+   "difficulty": "Intermediate",
+   "speed": 5,
+   "glide": 8,
+   "accuracy": 5,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Halo features a clever lock and flies very, very well!",
+   "image": "https://static.wixstatic.com/media/fa4498_ccfc04cf5782487c87939158cdd2c814~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "havoc",
+   "title": "Havoc",
+   "url": "https://www.foldableflight.com/planes/havoc",
+   "video": "https://youtu.be/rQ8i54TpONY?si=DV1ua_z-96JaSwJr&t=103",
+   "designer": "Kyle Boyer",
+   "type": "Dart",
+   "difficulty": "Intermediate",
+   "speed": 7,
+   "glide": 4,
+   "accuracy": 6,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Throw Havoc as hard as you can and watch it disappear into the distance!",
+   "image": "https://static.wixstatic.com/media/0641fb_e1b2211f41274370a56037952212908e~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "insurgent",
+   "title": "Insurgent",
+   "url": "https://www.foldableflight.com/planes/insurgent",
+   "video": "https://youtu.be/egrzWdTjsI0?si=tQVAwQVotsN5A6kp",
+   "designer": "Kyle Boyer",
+   "type": "Dart",
+   "difficulty": "Advanced",
+   "speed": 9,
+   "glide": 2,
+   "accuracy": 6,
+   "paper": {
+    "a4": false,
+    "usLetter": true
+   },
+   "description": "Insurgent looks amazing and flies well too!",
+   "image": "https://static.wixstatic.com/media/0641fb_fcee456c1bd64618a1c476615e51b485~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "invictus",
+   "title": "Invictus",
+   "url": "https://www.foldableflight.com/planes/invictus",
+   "video": "https://youtu.be/B37YZVQMT-8?si=_Rzo1Q1H81mX-apW",
+   "designer": "Kyle Boyer",
+   "type": "Hybrid",
+   "difficulty": "Intermediate",
+   "speed": 6,
+   "glide": 5,
+   "accuracy": 6,
+   "paper": {
+    "a4": false,
+    "usLetter": true
+   },
+   "description": "Invictus locks together in a 3-dimensional shape and flies well.",
+   "image": "https://static.wixstatic.com/media/fa4498_5c3b9ea75f38444384b5684c7267ee43~mv2.png",
+   "updated": "2026-04-09T18:19:23.232Z"
+  },
+  {
+   "slug": "jetstream",
+   "title": "Jetstream",
+   "url": "https://www.foldableflight.com/planes/jetstream",
+   "video": "https://www.youtube.com/watch?v=g2_CDlFquIk",
+   "designer": "Will Barron",
+   "type": "Hybrid",
+   "difficulty": "Very Easy",
+   "speed": 5,
+   "glide": 5,
+   "accuracy": 3,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Jetstream is an asymmetrical paper airplane that still flies well!",
+   "image": "https://static.wixstatic.com/media/0641fb_3d5aa751a145437a9d3dad112646abd5~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "katana",
+   "title": "Katana",
+   "url": "https://www.foldableflight.com/planes/katana",
+   "video": "https://www.youtube.com/watch?v=ZpoA-Gdx7h8",
+   "designer": "Kyle Boyer",
+   "type": "Jet",
+   "difficulty": "Advanced",
+   "speed": 6,
+   "glide": 7,
+   "accuracy": 4,
+   "paper": {
+    "a4": true,
+    "usLetter": false
+   },
+   "description": "Katana features a fully-rounded engine and cool tail fins!",
+   "image": "https://static.wixstatic.com/media/0641fb_cc2fd24f3af24eba9175f653861522e7~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "kittyhawk",
+   "title": "KittyHawk",
+   "url": "https://www.foldableflight.com/planes/kittyhawk",
+   "video": "https://youtu.be/ke-p2dvcCvs?si=aroSV1gvC7N1vZcf",
+   "designer": "Will Barron",
+   "type": "Glider",
+   "difficulty": "Intermediate",
+   "speed": 5,
+   "glide": 8,
+   "accuracy": 4,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "KittyHawk features elegant folding and flight!",
+   "image": "https://static.wixstatic.com/media/fa4498_1c203fcdf6b44b778d6b93ff3ed1a35e~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "lancer",
+   "title": "Lancer",
+   "url": "https://www.foldableflight.com/planes/lancer",
+   "video": "https://youtu.be/7xnAEH3ebkw?si=qZqtqfBm1T8WErwG&t=61",
+   "designer": "Kyle Boyer",
+   "type": "Dart",
+   "difficulty": "Expert",
+   "speed": 10,
+   "glide": 2,
+   "accuracy": 9,
+   "paper": {
+    "a4": false,
+    "usLetter": false
+   },
+   "description": "Lancer is very hard to fold, but it flies over 150 feet!",
+   "image": "https://static.wixstatic.com/media/0641fb_88a30402ad9c48e3ae29a1f61f2b6ec5~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "lapetus",
+   "title": "Lapetus",
+   "url": "https://www.foldableflight.com/planes/lapetus",
+   "video": "https://youtu.be/FEHivInxVDI?si=BY_sBAZ9Qj5krwy_&t=33",
+   "designer": "Other",
+   "type": "Dart",
+   "difficulty": "Advanced",
+   "speed": 9,
+   "glide": 4,
+   "accuracy": 8,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Designed by Turbulent, Lapetus is an extremely fast dart!",
+   "image": "https://static.wixstatic.com/media/fa4498_1b120270226c4a46b61c443c434f348d~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "liberty-airsled",
+   "title": "Liberty Airsled",
+   "url": "https://www.foldableflight.com/planes/liberty-airsled",
+   "video": "https://youtu.be/DxytI_ASgZ0?si=1ZhkzsfR6aOtU7Ls",
+   "designer": "Will Barron",
+   "type": "Glider",
+   "difficulty": "Easy",
+   "speed": 4,
+   "glide": 9,
+   "accuracy": 3,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Liberty Airsled is a truly exceptional glider, capable of flying very far!",
+   "image": "https://static.wixstatic.com/media/fa4498_63cb4c9a087e4be7b6cb89b325e676db~mv2.png",
+   "updated": "2026-04-09T18:19:23.232Z"
+  },
+  {
+   "slug": "lingo",
+   "title": "Lingluo",
+   "url": "https://www.foldableflight.com/planes/lingo",
+   "video": "https://youtu.be/w8Nqy85tYqs?si=m0WYKK66NYY-s8K6&t=559",
+   "designer": "Other",
+   "type": "Glider",
+   "difficulty": "Intermediate",
+   "speed": 5,
+   "glide": 8,
+   "accuracy": 5,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Lingluo, designed by Zhang Renjie, is an excellent glider!",
+   "image": "https://static.wixstatic.com/media/0641fb_9a44704301d547ef8f655813d8f56de1~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "looper",
+   "title": "Looper",
+   "url": "https://www.foldableflight.com/planes/looper",
+   "video": "https://youtu.be/VyTBp_wmOlo?si=uKHR4jq2y--viZ5U&t=69",
+   "designer": "Will Barron",
+   "type": "Stunt",
+   "difficulty": "Advanced",
+   "speed": 3,
+   "glide": 7,
+   "accuracy": 7,
+   "paper": {
+    "a4": false,
+    "usLetter": true
+   },
+   "description": "Looper is an excellent stunt plane that boomerangs back to you!",
+   "image": "https://static.wixstatic.com/media/0641fb_d19ee781e4cc4b4f90a0720a012d2ae1~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "mighty-eagle",
+   "title": "Mighty Eagle",
+   "url": "https://www.foldableflight.com/planes/mighty-eagle",
+   "video": "https://youtu.be/1DLdGl9fJUA?si=E_rXwOuStc86ndtT&t=39",
+   "designer": "Other",
+   "type": "Glider",
+   "difficulty": "Easy",
+   "speed": 3,
+   "glide": 10,
+   "accuracy": 2,
+   "paper": {
+    "a4": false,
+    "usLetter": true
+   },
+   "description": "Mighty Eagle is a competition winning glider, designed by Zayan.",
+   "image": "https://static.wixstatic.com/media/0641fb_a7c99a33aedd4a2d9fcbe3d7ab969265~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "mystic",
+   "title": "Mystic",
+   "url": "https://www.foldableflight.com/planes/mystic",
+   "video": "https://www.youtube.com/watch?v=_ocKG4Ymm5o",
+   "designer": "Other",
+   "type": "Glider",
+   "difficulty": "Very Easy",
+   "speed": 4,
+   "glide": 8,
+   "accuracy": 4,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Mystic is a modified version of the Nakamura Lock, by Eiji Nakamura.",
+   "image": "https://static.wixstatic.com/media/0641fb_065b47801fb141c7b2f2e99b2daed197~mv2.png",
+   "updated": "2026-04-09T18:28:51.749Z"
+  },
+  {
+   "slug": "night-swifter",
+   "title": "Night Swifter",
+   "url": "https://www.foldableflight.com/planes/night-swifter",
+   "video": "https://youtu.be/w8Nqy85tYqs?si=lMqs91GOCC6hM6Lp&t=1637",
+   "designer": "Other",
+   "type": "Stunt",
+   "difficulty": "Intermediate",
+   "speed": 4,
+   "glide": 8,
+   "accuracy": 5,
+   "paper": {
+    "a4": false,
+    "usLetter": false
+   },
+   "description": "Designed by Jared Ong Hong Hao, this is a modified version of The Swifter.",
+   "image": "https://static.wixstatic.com/media/0641fb_8ea55d8e56de4a41bd4fd0379856092f~mv2.png",
+   "updated": "2026-04-09T18:19:23.232Z"
+  },
+  {
+   "slug": "orion",
+   "title": "Orion",
+   "url": "https://www.foldableflight.com/planes/orion",
+   "video": "https://youtu.be/USe9EqjWrF0?si=Ej7tdD3wpG5CM3uo",
+   "designer": "Evan Smithson",
+   "type": "Glider",
+   "difficulty": "Advanced",
+   "speed": 4,
+   "glide": 6,
+   "accuracy": 4,
+   "paper": {
+    "a4": false,
+    "usLetter": false
+   },
+   "description": "Orion is a Grand Prize Winner of the 2025 Paper Airplane Contest!",
+   "image": "https://static.wixstatic.com/media/0641fb_24828adb2d444798b30b4f4ea3d00f91~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "palladium",
+   "title": "Palladium",
+   "url": "https://www.foldableflight.com/planes/palladium",
+   "video": "https://youtu.be/A2m70ToKhnU?si=2fniqlJHjCSZPCLJ&t=2533",
+   "designer": "Other",
+   "type": "Glider",
+   "difficulty": "Advanced",
+   "speed": 4,
+   "glide": 9,
+   "accuracy": 4,
+   "paper": {
+    "a4": true,
+    "usLetter": false
+   },
+   "description": "Leo Liang's Palladium is the best airtime glider on this website!",
+   "image": "https://static.wixstatic.com/media/0641fb_143f1e0bbc93431188c72e875b47616a~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "pegasus",
+   "title": "Pegasus",
+   "url": "https://www.foldableflight.com/planes/pegasus",
+   "video": "https://www.youtube.com/watch?v=AlWcl0iADc0",
+   "designer": "Kyle Boyer",
+   "type": "Hybrid",
+   "difficulty": "Advanced",
+   "speed": 6,
+   "glide": 4,
+   "accuracy": 5,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Pegasus is a wild-looking paper airplane with a huge horn!",
+   "image": "https://static.wixstatic.com/media/0641fb_ee871f4c8afb4ddea6a95fdb575eb20c~mv2.png",
+   "updated": "2026-04-09T18:19:23.232Z"
+  },
+  {
+   "slug": "pendekar",
+   "title": "Pendekar",
+   "url": "https://www.foldableflight.com/planes/pendekar",
+   "video": "https://youtu.be/1xwthQIjEb8?si=wymAQlRhLwjH0sa5&t=1011",
+   "designer": "Kyle Boyer",
+   "type": "Dart",
+   "difficulty": "Easy",
+   "speed": 7,
+   "glide": 5,
+   "accuracy": 7,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Pendekar is easy to fold and flies incredibly well!",
+   "image": "https://static.wixstatic.com/media/0641fb_dbeebe73dda74dfd8488b33ef8b0413d~mv2.png",
+   "updated": "2026-07-01T13:44:37.166Z"
+  },
+  {
+   "slug": "phenom",
+   "title": "Phenom",
+   "url": "https://www.foldableflight.com/planes/phenom",
+   "video": "https://youtu.be/b1uPPZOiWW0?si=NKSElslwUDoacf78",
+   "designer": "Kyle Boyer",
+   "type": "Jet",
+   "difficulty": "Expert",
+   "speed": 8,
+   "glide": 2,
+   "accuracy": 6,
+   "paper": {
+    "a4": false,
+    "usLetter": true
+   },
+   "description": "Phenom is a lightning-fast jet, designed by Kyle Boyer!",
+   "image": "https://static.wixstatic.com/media/0641fb_293a116036e044018ea14f837e5b2574~mv2.png",
+   "updated": "2026-04-09T18:19:23.232Z"
+  },
+  {
+   "slug": "plasma-x",
+   "title": "Plasma X",
+   "url": "https://www.foldableflight.com/planes/plasma-x",
+   "video": "https://www.youtube.com/watch?v=zhkJ5IBUrtM",
+   "designer": "Kyle Boyer",
+   "type": "Hybrid",
+   "difficulty": "Intermediate",
+   "speed": 6,
+   "glide": 7,
+   "accuracy": 4,
+   "paper": {
+    "a4": false,
+    "usLetter": true
+   },
+   "description": "Plasma X is an incredible distance plane that can fly over 150 ft (50m)!",
+   "image": "https://static.wixstatic.com/media/0641fb_58205cda6d8d44c6baa844736264ab7b~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "q-1-gannet",
+   "title": "Q-1 Gannet",
+   "url": "https://www.foldableflight.com/planes/q-1-gannet",
+   "video": "https://www.youtube.com/watch?v=VqHp11lBO4g",
+   "designer": "Evan Brus",
+   "type": "Glider",
+   "difficulty": "Intermediate",
+   "speed": 3,
+   "glide": 5,
+   "accuracy": 4,
+   "paper": {
+    "a4": false,
+    "usLetter": false
+   },
+   "description": "Q-1 Gannet is a truly unique plane with its drone-like appearance.",
+   "image": "https://static.wixstatic.com/media/0641fb_44cf23edccd14e7f85c87c6b79e62c54~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "q-2-griffon",
+   "title": "Q-2 Griffon",
+   "url": "https://www.foldableflight.com/planes/q-2-griffon",
+   "video": "https://www.youtube.com/watch?v=PtCSbnbtMrg",
+   "designer": "Evan Brus",
+   "type": "Hybrid",
+   "difficulty": "Intermediate",
+   "speed": 5,
+   "glide": 5,
+   "accuracy": 5,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Use clever folding and cutting to make Q-2 Griffon, by Evan Brus.",
+   "image": "https://static.wixstatic.com/media/0641fb_4545d1f665a440f2bf2352821e054a18~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "quick-blade",
+   "title": "Quick Blade",
+   "url": "https://www.foldableflight.com/planes/quick-blade",
+   "video": "https://www.youtube.com/watch?v=0QPXCQbTmaM",
+   "designer": "Kyle Boyer",
+   "type": "Dart",
+   "difficulty": "Easy",
+   "speed": 7,
+   "glide": 5,
+   "accuracy": 8,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Quick Blade is easy to fold and flies over 100 ft (30m)!",
+   "image": "https://static.wixstatic.com/media/0641fb_f5f03d9d04d6414882a9341e1f53ae01~mv2.png",
+   "updated": "2026-04-09T18:19:23.232Z"
+  },
+  {
+   "slug": "quickdraw",
+   "title": "Quickdraw",
+   "url": "https://www.foldableflight.com/planes/quickdraw",
+   "video": "https://youtu.be/U803i4fTHnA?si=3sUV36WiE_XkVyPZ&t=357",
+   "designer": "Kyle Boyer",
+   "type": "Dart",
+   "difficulty": "Intermediate",
+   "speed": 7,
+   "glide": 5,
+   "accuracy": 7,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Quickdraw locks together in its 3-dimensional shape.",
+   "image": "https://static.wixstatic.com/media/fa4498_ff9ef2f3957942d681bac2a24faa094f~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "quill",
+   "title": "Quill",
+   "url": "https://www.foldableflight.com/planes/quill",
+   "video": "https://www.youtube.com/watch?v=_IDH9wMeVjk",
+   "designer": "Will Barron",
+   "type": "Dart",
+   "difficulty": "Intermediate",
+   "speed": 10,
+   "glide": 3,
+   "accuracy": 9,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Quill is an exceptional dart, capable of flying over 180 feet!",
+   "image": "https://static.wixstatic.com/media/0641fb_b52c310359414947b1b382e7440718de~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "ranseur",
+   "title": "Ranseur",
+   "url": "https://www.foldableflight.com/planes/ranseur",
+   "video": "https://www.youtube.com/watch?v=U7e8XxItVi4",
+   "designer": "Kyle Boyer",
+   "type": "Dart",
+   "difficulty": "Intermediate",
+   "speed": 6,
+   "glide": 5,
+   "accuracy": 5,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Ranseur takes the classic dart to another level!",
+   "image": "https://static.wixstatic.com/media/0641fb_923aa0a6ae4d47058c5e7db2e860212d~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "rebel",
+   "title": "Rebel",
+   "url": "https://www.foldableflight.com/planes/rebel",
+   "video": "https://youtu.be/BbNBZrZ9aFU?si=WKIoNQWPa9B05u1B",
+   "designer": "Will Barron",
+   "type": "Glider",
+   "difficulty": "Intermediate",
+   "speed": 4,
+   "glide": 9,
+   "accuracy": 5,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Rebel locks together and flies exceptionally!",
+   "image": "https://static.wixstatic.com/media/fa4498_3d2f76a68c9a4294a0433ac847f3c64b~mv2.png",
+   "updated": "2026-04-09T18:19:23.232Z"
+  },
+  {
+   "slug": "ripper",
+   "title": "Ripper",
+   "url": "https://www.foldableflight.com/planes/ripper",
+   "video": "https://youtu.be/A2m70ToKhnU?si=4tj8tx6dfDAYJa1V&t=188",
+   "designer": "Evan Smithson",
+   "type": "Jet",
+   "difficulty": "Advanced",
+   "speed": 5,
+   "glide": 5,
+   "accuracy": 8,
+   "paper": {
+    "a4": false,
+    "usLetter": false
+   },
+   "description": "Ripper looks amazing and flies well too!",
+   "image": "https://static.wixstatic.com/media/0641fb_c69f1f9fbfb8465d84954b000a50a7d8~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "rival-3",
+   "title": "Rival 3",
+   "url": "https://www.foldableflight.com/planes/rival-3",
+   "video": "https://www.youtube.com/watch?v=1jnXEJRiWoI",
+   "designer": "Kyle Boyer",
+   "type": "Glider",
+   "difficulty": "Easy",
+   "speed": 4,
+   "glide": 9,
+   "accuracy": 4,
+   "paper": {
+    "a4": true,
+    "usLetter": false
+   },
+   "description": "Rival 3 is an amazing glider that can fly over 150 feet!",
+   "image": "https://static.wixstatic.com/media/0641fb_c643c29351bd49d1b90e9f8093e1277d~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "rubicon",
+   "title": "Rubicon",
+   "url": "https://www.foldableflight.com/planes/rubicon",
+   "video": "https://www.youtube.com/watch?v=sRWmHMDMIy8",
+   "designer": "Will Barron",
+   "type": "Dart",
+   "difficulty": "Intermediate",
+   "speed": 8,
+   "glide": 4,
+   "accuracy": 7,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Rubicon isn't that hard to fold and can fly very far!",
+   "image": "https://static.wixstatic.com/media/0641fb_9cfb223d0aa5483188d5c499f8477cf2~mv2.png",
+   "updated": "2026-04-09T18:19:23.232Z"
+  },
+  {
+   "slug": "sapphire",
+   "title": "Sapphire",
+   "url": "https://www.foldableflight.com/planes/sapphire",
+   "video": "https://youtu.be/GVptRDb773Y",
+   "designer": "Evan Smithson",
+   "type": "Jet",
+   "difficulty": "Advanced",
+   "speed": 3,
+   "glide": 5,
+   "accuracy": 5,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Sapphire is a beautiful jet designed by Evan Smithson.",
+   "image": "https://static.wixstatic.com/media/0641fb_fc916d75e84649389fc99f5028995828~mv2.png",
+   "updated": "2026-05-15T20:31:31.338Z"
+  },
+  {
+   "slug": "scorcher",
+   "title": "Scorcher",
+   "url": "https://www.foldableflight.com/planes/scorcher",
+   "video": "https://youtu.be/Taew09X71DA?si=0RQNZiqM57SdMuJ4&t=18",
+   "designer": "Kyle Boyer",
+   "type": "Dart",
+   "difficulty": "Intermediate",
+   "speed": 10,
+   "glide": 3,
+   "accuracy": 8,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Scorcher takes inspiration from the classic dart, but it flies much farther!",
+   "image": "https://static.wixstatic.com/media/0641fb_696144a7b7264404ba115ced08ccc4bd~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "shrike",
+   "title": "Shrike",
+   "url": "https://www.foldableflight.com/planes/shrike",
+   "video": "https://youtu.be/w8Nqy85tYqs?si=Z7frpQkTJh66EWk2&t=132",
+   "designer": "Other",
+   "type": "Hybrid",
+   "difficulty": "Intermediate",
+   "speed": 5,
+   "glide": 5,
+   "accuracy": 8,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Shrike is designed by Kaan Y. and can fly over 100 feet!",
+   "image": "https://static.wixstatic.com/media/0641fb_31286c1e02bb450abb4a6f99938e7aea~mv2.png",
+   "updated": "2026-04-09T18:19:23.232Z"
+  },
+  {
+   "slug": "silk-shark",
+   "title": "Silk Shark",
+   "url": "https://www.foldableflight.com/planes/silk-shark",
+   "video": "https://www.youtube.com/watch?v=NghAUU8HlT0",
+   "designer": "Kyle Boyer",
+   "type": "Jet",
+   "difficulty": "Advanced",
+   "speed": 8,
+   "glide": 4,
+   "accuracy": 8,
+   "paper": {
+    "a4": false,
+    "usLetter": false
+   },
+   "description": "Silk Shark features a fin like those found on real sharks!",
+   "image": "https://static.wixstatic.com/media/0641fb_f2eab16e6e1b487c8202bf9f0a3b8bc5~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "sky-piercer",
+   "title": "Sky Piercer",
+   "url": "https://www.foldableflight.com/planes/sky-piercer",
+   "video": "https://youtu.be/cHrp_MrvjeQ?si=v4iPA20v_2tHCr-L&t=40",
+   "designer": "Kyle Boyer",
+   "type": "Dart",
+   "difficulty": "Intermediate",
+   "speed": 8,
+   "glide": 3,
+   "accuracy": 8,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Sky Piercer is an exceptional dart that can fly up to 150 feet!",
+   "image": "https://static.wixstatic.com/media/0641fb_6a97f90c261a47ebac5c578702d3b7c2~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "sniper",
+   "title": "Sniper",
+   "url": "https://www.foldableflight.com/planes/sniper",
+   "video": "https://www.youtube.com/watch?v=J7u9_ZVlnq4",
+   "designer": "Kyle Boyer",
+   "type": "Dart",
+   "difficulty": "Easy",
+   "speed": 6,
+   "glide": 5,
+   "accuracy": 9,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Sniper is easy to fold and is extremely accurate!",
+   "image": "https://static.wixstatic.com/media/0641fb_e662bc0f5bbd4d7c952f35764456920a~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "solar-flare",
+   "title": "Solar Flare",
+   "url": "https://www.foldableflight.com/planes/solar-flare",
+   "video": "https://youtu.be/pO4AD-aC_Mk?si=bnFjcEeteIH58l2L",
+   "designer": "Other",
+   "type": "Hybrid",
+   "difficulty": "Intermediate",
+   "speed": 7,
+   "glide": 5,
+   "accuracy": 6,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Solar Flare, designed by Aiden Dominguez, flies up to 80 feet!",
+   "image": "https://static.wixstatic.com/media/fa4498_a48b3bb07bbc4c23ba8f3c0c20a143f4~mv2.png",
+   "updated": "2026-04-09T18:19:23.232Z"
+  },
+  {
+   "slug": "space-chaser",
+   "title": "Space Chaser",
+   "url": "https://www.foldableflight.com/planes/space-chaser",
+   "video": "https://www.youtube.com/watch?v=-jKhdfv3S68",
+   "designer": "Kyle Boyer",
+   "type": "Hybrid",
+   "difficulty": "Advanced",
+   "speed": 6,
+   "glide": 6,
+   "accuracy": 5,
+   "paper": {
+    "a4": false,
+    "usLetter": true
+   },
+   "description": "Space Chaser is unlike any paper airplane you've folded!",
+   "image": "https://static.wixstatic.com/media/0641fb_325a849c36af4493a21fe8c456b6d9c8~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "sparrow",
+   "title": "Sparrow",
+   "url": "https://www.foldableflight.com/planes/sparrow",
+   "video": "https://www.youtube.com/watch?v=X5UEINkTALg",
+   "designer": "Kyle Boyer",
+   "type": "Glider",
+   "difficulty": "Advanced",
+   "speed": 3,
+   "glide": 6,
+   "accuracy": 5,
+   "paper": {
+    "a4": false,
+    "usLetter": true
+   },
+   "description": "Sparrow is a bird-like glider that flies well!",
+   "image": "https://static.wixstatic.com/media/0641fb_da3afee78ed240609dfc3c1f460397c5~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "spike",
+   "title": "Spike",
+   "url": "https://www.foldableflight.com/planes/spike",
+   "video": "https://youtu.be/U-f2K6rrUxU?si=SOR43xJDBixOuxRe",
+   "designer": "Other",
+   "type": "Dart",
+   "difficulty": "Intermediate",
+   "speed": 6,
+   "glide": 6,
+   "accuracy": 7,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Designed by Ezra Craig, Spike looks amazing and flies well too!",
+   "image": "https://static.wixstatic.com/media/fa4498_85570f7b2c264bc4b7c1c4103212c470~mv2.png",
+   "updated": "2026-04-09T18:19:23.232Z"
+  },
+  {
+   "slug": "spinner",
+   "title": "Spinner",
+   "url": "https://www.foldableflight.com/planes/spinner",
+   "video": "https://www.youtube.com/watch?v=JuqdC509t1w",
+   "designer": "Kyle Boyer",
+   "type": "Stunt",
+   "difficulty": "Advanced",
+   "speed": 6,
+   "glide": 7,
+   "accuracy": 9,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Spinner does exactly what it's name suggests — it spirals as it flies!",
+   "image": "https://static.wixstatic.com/media/0641fb_50b50619a61249bd96b67dbc16a822a6~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "starshot",
+   "title": "Starshot",
+   "url": "https://www.foldableflight.com/planes/starshot",
+   "video": "https://www.youtube.com/watch?v=cX5lwTm7F1Q",
+   "designer": "Kyle Boyer",
+   "type": "Jet",
+   "difficulty": "Easy",
+   "speed": 8,
+   "glide": 3,
+   "accuracy": 8,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Starshot looks awesome and flies incredibily far!",
+   "image": "https://static.wixstatic.com/media/0641fb_34e5492648184734b660193687943879~mv2.png",
+   "updated": "2026-04-09T18:30:00.272Z"
+  },
+  {
+   "slug": "stratus",
+   "title": "Stratus",
+   "url": "https://www.foldableflight.com/planes/stratus",
+   "video": "https://www.youtube.com/watch?v=68vk8Hi1WUU",
+   "designer": "Kyle Boyer",
+   "type": "Hybrid",
+   "difficulty": "Intermediate",
+   "speed": 5,
+   "glide": 6,
+   "accuracy": 6,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Stratus features a unique folding sequence and flies up to 80 feet!",
+   "image": "https://static.wixstatic.com/media/0641fb_93dd1c5ffe2b4e13b3c749154ba38a2d~mv2.png",
+   "updated": "2026-04-09T18:19:23.232Z"
+  },
+  {
+   "slug": "strider",
+   "title": "Strider",
+   "url": "https://www.foldableflight.com/planes/strider",
+   "video": "https://www.youtube.com/watch?v=TmWOqlrb-Xo",
+   "designer": "Kyle Boyer",
+   "type": "Hybrid",
+   "difficulty": "Advanced",
+   "speed": 6,
+   "glide": 6,
+   "accuracy": 5,
+   "paper": {
+    "a4": false,
+    "usLetter": true
+   },
+   "description": "Strider uses a complex folding sequence to create its awesome fins.",
+   "image": "https://static.wixstatic.com/media/0641fb_9db4c13ffdea4954bcf7f2ecfa39f1b2~mv2.png",
+   "updated": "2026-04-09T18:19:23.232Z"
+  },
+  {
+   "slug": "su-27",
+   "title": "SU-27",
+   "url": "https://www.foldableflight.com/planes/su-27",
+   "video": "https://www.youtube.com/watch?v=yrgviCd3NGE",
+   "designer": "Kyle Boyer",
+   "type": "Jet",
+   "difficulty": "Intermediate",
+   "speed": 6,
+   "glide": 6,
+   "accuracy": 5,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "The SU-27 is  based on the Russion fighter, and it flies brilliantly!",
+   "image": "https://static.wixstatic.com/media/0641fb_f1e57499f97e40c0a446db1c4fba7d46~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "su-57",
+   "title": "SU-57",
+   "url": "https://www.foldableflight.com/planes/su-57",
+   "video": "https://www.youtube.com/watch?v=p4zObAHPsx4",
+   "designer": "Kyle Boyer",
+   "type": "Jet",
+   "difficulty": "Easy",
+   "speed": 7,
+   "glide": 6,
+   "accuracy": 6,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "SU-57 is somewhere between Easy and Intermediate in difficulty.",
+   "image": "https://static.wixstatic.com/media/0641fb_c53d5a1024814348b9366dfa55639446~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "the-sienna",
+   "title": "The Sienna",
+   "url": "https://www.foldableflight.com/planes/the-sienna",
+   "video": "https://youtu.be/2XR6A_D_TNA?si=AxydABY_q0BR9W2U&t=161",
+   "designer": "Other",
+   "type": "Glider",
+   "difficulty": "Intermediate",
+   "speed": 4,
+   "glide": 10,
+   "accuracy": 4,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Designed by Jago P., The Sienna is an exceptional glider that flies far!",
+   "image": "https://static.wixstatic.com/media/0641fb_617d47d0eaa54442965a8aaf4574c749~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "the-swifter",
+   "title": "The Swifter",
+   "url": "https://www.foldableflight.com/planes/the-swifter",
+   "video": "https://www.youtube.com/watch?v=2XR6A_D_TNA&t=553s",
+   "designer": "Other",
+   "type": "Stunt",
+   "difficulty": "Intermediate",
+   "speed": 4,
+   "glide": 7,
+   "accuracy": 8,
+   "paper": {
+    "a4": false,
+    "usLetter": false
+   },
+   "description": "Designed by Jared Ong Hong Hao, The Swifter is a great boomerang!",
+   "image": "https://static.wixstatic.com/media/0641fb_a0ac5644739c48a796dd934db9889970~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "the-walloping-cebu",
+   "title": "The Walloping Cebu",
+   "url": "https://www.foldableflight.com/planes/the-walloping-cebu",
+   "video": "https://youtu.be/2XR6A_D_TNA?si=q8fORTMlJqOSOptG&t=861",
+   "designer": "Other",
+   "type": "Hybrid",
+   "difficulty": "Advanced",
+   "speed": 6,
+   "glide": 6,
+   "accuracy": 4,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "The Walloping Cebu is designed by Carson Acosta.",
+   "image": "https://static.wixstatic.com/media/0641fb_9542e63db3c84fd098dff01534cb4e73~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "trifecta",
+   "title": "Trifecta",
+   "url": "https://www.foldableflight.com/planes/trifecta",
+   "video": "https://youtu.be/uvgaM3zHt-c?si=oSCeRCH7J5HXwzqi&t=45",
+   "designer": "Will Barron",
+   "type": "Dart",
+   "difficulty": "Intermediate",
+   "speed": 7,
+   "glide": 5,
+   "accuracy": 6,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Trifecta locks in its 3D shape and can fly over 100 feet (30m)!",
+   "image": "https://static.wixstatic.com/media/0641fb_40a449561a814a7db3393cecd59ca8ea~mv2.png",
+   "updated": "2026-04-09T18:19:23.232Z"
+  },
+  {
+   "slug": "unite",
+   "title": "Unite",
+   "url": "https://www.foldableflight.com/planes/unite",
+   "video": "https://youtu.be/90gW4RQElBs",
+   "designer": "Wang Chenghao",
+   "type": "Glider",
+   "difficulty": "Intermediate",
+   "speed": 2,
+   "glide": 10,
+   "accuracy": 4,
+   "paper": {
+    "a4": true,
+    "usLetter": false
+   },
+   "description": "Unite holds the world record for time aloft at 31.2 seconds!",
+   "image": "https://static.wixstatic.com/media/0641fb_45af7e41a08049888ab3d8fb47d436ef~mv2.png",
+   "updated": "2026-04-11T13:17:48.627Z"
+  },
+  {
+   "slug": "valkyrie",
+   "title": "Valkyrie",
+   "url": "https://www.foldableflight.com/planes/valkyrie",
+   "video": "https://youtu.be/A2m70ToKhnU?si=mt11Pz-o0Ht6eOf1&t=1993",
+   "designer": "Other",
+   "type": "Dart",
+   "difficulty": "Intermediate",
+   "speed": 8,
+   "glide": 5,
+   "accuracy": 3,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Valkyrie, by Nicholas Cheng, is capable of flying very far!",
+   "image": "https://static.wixstatic.com/media/0641fb_d13ba10a44394582b9e459e4e6cb9d04~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "vanguard",
+   "title": "Vanguard",
+   "url": "https://www.foldableflight.com/planes/vanguard",
+   "video": "https://youtu.be/RH6MKSzOir4",
+   "designer": "Evan Smithson",
+   "type": "Jet",
+   "difficulty": "Easy",
+   "speed": 7,
+   "glide": 4,
+   "accuracy": 7,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Vanguard is the perfect jet. It's easy to fold and flies far!",
+   "image": "https://static.wixstatic.com/media/0641fb_f675d5fcaff7450289032fcc9b2be163~mv2.png",
+   "updated": "2026-07-11T03:11:51.805Z"
+  },
+  {
+   "slug": "vapor",
+   "title": "Vapor",
+   "url": "https://www.foldableflight.com/planes/vapor",
+   "video": "https://www.youtube.com/watch?v=68qG9xG6X04&t=106s",
+   "designer": "Kyle Boyer",
+   "type": "Glider",
+   "difficulty": "Very Easy",
+   "speed": 4,
+   "glide": 8,
+   "accuracy": 5,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Vapor is one of the easiest planes on this website, and it flies really well!",
+   "image": "https://static.wixstatic.com/media/0641fb_5742cf0bf99a45f180214a43fe27e780~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "vendetta",
+   "title": "Vendetta",
+   "url": "https://www.foldableflight.com/planes/vendetta",
+   "video": "https://youtu.be/J2e1eg2eTZg",
+   "designer": "Kyle Boyer",
+   "type": "Dart",
+   "difficulty": "Intermediate",
+   "speed": 6,
+   "glide": 6,
+   "accuracy": 5,
+   "paper": {
+    "a4": false,
+    "usLetter": true
+   },
+   "description": "Vendetta is a one-of-a-kind design capable of flying 100 feet!",
+   "image": "https://static.wixstatic.com/media/fa4498_7e1454e5910d4169b298bddb8149fccb~mv2.png",
+   "updated": "2026-04-09T18:19:23.232Z"
+  },
+  {
+   "slug": "venom",
+   "title": "Venom",
+   "url": "https://www.foldableflight.com/planes/venom",
+   "video": "https://www.youtube.com/watch?v=ospnHlaeJqA",
+   "designer": "Kyle Boyer",
+   "type": "Dart",
+   "difficulty": "Advanced",
+   "speed": 7,
+   "glide": 3,
+   "accuracy": 4,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Venom is an aggressive paper airplane that flies over 100 feet!",
+   "image": "https://static.wixstatic.com/media/0641fb_a797c1baa2fb4ec886cc4f7a60295a63~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "viper",
+   "title": "Viper",
+   "url": "https://www.foldableflight.com/planes/viper",
+   "video": "https://youtu.be/R9R6_vHIJxw?si=TqPSGQ12b5POOdbq&t=492",
+   "designer": "Kyle Boyer",
+   "type": "Hybrid",
+   "difficulty": "Intermediate",
+   "speed": 6,
+   "glide": 4,
+   "accuracy": 5,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Viper can fly well on its own, or with the PowerUp motors!",
+   "image": "https://static.wixstatic.com/media/0641fb_8b7f683e44e44c8bb26fa17c621616aa~mv2.png",
+   "updated": "2026-04-09T18:19:23.232Z"
+  },
+  {
+   "slug": "viper-2",
+   "title": "Viper 2",
+   "url": "https://www.foldableflight.com/planes/viper-2",
+   "video": "https://youtu.be/cl7HO2iRl0c?si=wnr55Jcfx3SMUE1P",
+   "designer": "Other",
+   "type": "Dart",
+   "difficulty": "Easy",
+   "speed": 5,
+   "glide": 6,
+   "accuracy": 7,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "Designed by Aiden Dominguez, Viper flies 100 feet!",
+   "image": "https://static.wixstatic.com/media/fa4498_da238ae9da5b4b3cacfcbfc75b5f4af7~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "wolverine",
+   "title": "Wolverine",
+   "url": "https://www.foldableflight.com/planes/wolverine",
+   "video": "https://youtu.be/w8Nqy85tYqs?si=BOqGOjPnLm_Nj5zg&t=995",
+   "designer": "Other",
+   "type": "Dart",
+   "difficulty": "Intermediate",
+   "speed": 7,
+   "glide": 4,
+   "accuracy": 3,
+   "paper": {
+    "a4": false,
+    "usLetter": false
+   },
+   "description": "Wolverine, by Jude, features threatening blades and still flies well!",
+   "image": "https://static.wixstatic.com/media/0641fb_d56d71af5a6f4079b40d3ba34957909d~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "x-01-missile",
+   "title": "X-01 Missile",
+   "url": "https://www.foldableflight.com/planes/x-01-missile",
+   "video": "https://www.youtube.com/watch?v=K3tcGoIBNio",
+   "designer": "Kyle Boyer",
+   "type": "Stunt",
+   "difficulty": "Intermediate",
+   "speed": 10,
+   "glide": 1,
+   "accuracy": 10,
+   "paper": {
+    "a4": false,
+    "usLetter": true
+   },
+   "description": "X-01 Missile spirals as it flies and is ready to take down your next target!",
+   "image": "https://static.wixstatic.com/media/0641fb_bc43cc86835c4b95bb1fb512ef94302a~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "x-15-redtail",
+   "title": "X-15 RedTail",
+   "url": "https://www.foldableflight.com/planes/x-15-redtail",
+   "video": "https://www.youtube.com/watch?v=h2Gdqia53RQ",
+   "designer": "Evan Brus",
+   "type": "Glider",
+   "difficulty": "Intermediate",
+   "speed": 3,
+   "glide": 5,
+   "accuracy": 4,
+   "paper": {
+    "a4": false,
+    "usLetter": false
+   },
+   "description": "X-15 RedTail features a unique shape with its rocket-like engines.",
+   "image": "https://static.wixstatic.com/media/0641fb_c0cf90719ed14a528fadf9a94967e8c0~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "x-2-yanagi",
+   "title": "X-2 Yanagi",
+   "url": "https://www.foldableflight.com/planes/x-2-yanagi",
+   "video": "https://youtu.be/-AKgJdPk6DA?si=jwYm2jDDMLdSN7B2&t=32",
+   "designer": "Evan Brus",
+   "type": "Jet",
+   "difficulty": "Intermediate",
+   "speed": 6,
+   "glide": 5,
+   "accuracy": 5,
+   "paper": {
+    "a4": true,
+    "usLetter": true
+   },
+   "description": "X-2 Yanagi features a jet fold and a really interesting shape!",
+   "image": "https://static.wixstatic.com/media/0641fb_c93e097466d344eaa6e9a11dcbe52740~mv2.png",
+   "updated": "2026-04-09T18:19:23.232Z"
+  },
+  {
+   "slug": "zenith",
+   "title": "Zenith",
+   "url": "https://www.foldableflight.com/planes/zenith",
+   "video": "https://www.youtube.com/watch?v=Nndm6mC-gh0",
+   "designer": "Kyle Boyer",
+   "type": "Glider",
+   "difficulty": "Advanced",
+   "speed": 3,
+   "glide": 10,
+   "accuracy": 3,
+   "paper": {
+    "a4": false,
+    "usLetter": true
+   },
+   "description": "Zenith is an amazing glider that can fly over 100 ft (30m)!",
+   "image": "https://static.wixstatic.com/media/0641fb_9fd606e36fb04ffb88ad322c910f36b6~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  },
+  {
+   "slug": "zugzwang",
+   "title": "Zugzwang",
+   "url": "https://www.foldableflight.com/planes/zugzwang",
+   "video": "https://youtu.be/BRKTiVbcrlA",
+   "designer": "Kyle Boyer",
+   "type": "Jet",
+   "difficulty": "Intermediate",
+   "speed": 8,
+   "glide": 6,
+   "accuracy": 4,
+   "paper": {
+    "a4": false,
+    "usLetter": true
+   },
+   "description": "Zugzwang is fairly easy to fold and flies way over 100 feet!",
+   "image": "https://static.wixstatic.com/media/0641fb_ffc947e4c8b842d692ac95fe5a72b7ef~mv2.png",
+   "updated": "2026-04-09T18:19:23.233Z"
+  }
+ ]
+}

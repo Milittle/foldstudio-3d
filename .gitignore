@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+
+# Environment & secrets
+.env
+.env.local
+
+# Generated plane assets & media (keep lightweight JSON configs only if needed, or ignore all)
+planes/
+.cache/
+
+# Archives & logs
+*.zip
+*.log
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
