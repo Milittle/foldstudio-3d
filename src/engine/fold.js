@@ -340,7 +340,19 @@ function buildModel(spec) {
             if (stay) next.push(stay);
             if (mv) { next.push({ ...mv, chain: [...f.chain, s.id], tags: { ...mv.tags, [s.id]: true } }); moved++; }
           }
-          if (!moved) throw new ModelError(s.id, 'wing fold selects no paper');
+          if (!moved) {
+            const elig = rest.filter(f => (parent ? f.chain.at(-1) === parent.id : true) && hasAll(f, s.only) && !hasAny(f, s.except));
+            let info = 'no eligible faces';
+            if (elig.length) {
+              let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+              for (const f of elig) for (const p of f.p) {
+                if (p[0] < x0) x0 = p[0]; if (p[0] > x1) x1 = p[0];
+                if (p[1] < y0) y0 = p[1]; if (p[1] > y1) y1 = p[1];
+              }
+              info = `eligible paper bounds x=[${x0.toFixed(1)}..${x1.toFixed(1)}], y=[${y0.toFixed(1)}..${y1.toFixed(1)}]`;
+            }
+            throw new ModelError(s.id, `wing fold selects no paper (line=[${A.map(n => n.toFixed(1))}]->[${B.map(n => n.toFixed(1))}], move=[${M.map(n => n.toFixed(1))}], parent=${parent ? parent.id : 'none'}, ${info})`);
+          }
           rest = next.map((f, i) => ({ ...f, rank: i }));
           const valley = (s.dir || 'valley') !== 'mountain';
           hinge = { id: s.id, A, B, dm, sign: valley ? 1 : -1, parent: parent && parent.id, final: ev.evalExpr(s.final ?? (parent ? 90 : 85), s.id) * PI / 180 };
