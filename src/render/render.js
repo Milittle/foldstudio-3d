@@ -8,7 +8,7 @@ const { once } = require('events');
 const { createCanvas } = require('@napi-rs/canvas');
 const { buildModel } = require('../engine/fold');
 const createScene = require('./scene');
-const { readJSON, log } = require('../util');
+const { readJSON, outputStem, log } = require('../util');
 
 async function renderPlane(dir, { width = 1920, fps = 30, jobs = 3, shots = [], shotsOnly = false } = {}) {
   const spec = readJSON(path.join(dir, 'plane.json'));
@@ -20,7 +20,7 @@ async function renderPlane(dir, { width = 1920, fps = 30, jobs = 3, shots = [], 
   const outDir = path.join(dir, 'out');
   fs.mkdirSync(folder, { recursive: true });
   fs.mkdirSync(outDir, { recursive: true });
-  const output = path.join(outDir, `${spec.slug}-3D.mp4`);
+  const output = path.join(outDir, `${outputStem(spec, lesson)}.mp4`);
 
   const height = Math.round(width * 9 / 16);
   const queue = scene.events.map((_, i) => i).filter(i => !shots.length || shots.includes(scene.events[i].id));

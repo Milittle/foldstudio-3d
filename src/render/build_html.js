@@ -3,7 +3,7 @@
 // single self-contained interactive HTML player in planes/<slug>/out/.
 const fs = require('fs');
 const path = require('path');
-const { readJSON, log } = require('../util');
+const { readJSON, outputStem, log } = require('../util');
 
 function buildHtml(dir) {
   const spec = readJSON(path.join(dir, 'plane.json'));
@@ -16,15 +16,18 @@ function buildHtml(dir) {
   const audioFile = path.join(dir, 'soundtrack.m4a');
   const audioB64 = fs.existsSync(audioFile) ? fs.readFileSync(audioFile).toString('base64') : '';
 
+  const prefix = Number.isFinite(Number(lesson.index)) && Number(lesson.index) > 0
+    ? String(lesson.index).padStart(3, '0') + ' '
+    : '';
   const html = tpl
-    .replace('%%TITLE%%', lesson.name || spec.name)
+    .replace('%%TITLE%%', prefix + (lesson.name || spec.name))
     .replace('%%AUDIO%%', audioB64)
     .replace('%%FOLD%%', () => foldSrc)
     .replace('%%SCENE%%', () => sceneSrc)
     .replace('%%PLANE%%', () => JSON.stringify(spec))
     .replace('%%LESSON%%', () => JSON.stringify(lesson));
 
-  const outFile = path.join(outDir, `${spec.slug}-3D.html`);
+  const outFile = path.join(outDir, `${outputStem(spec, lesson)}.html`);
   fs.writeFileSync(outFile, html, 'utf8');
   log('html ->', path.relative(process.cwd(), outFile));
   return outFile;

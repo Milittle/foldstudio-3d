@@ -45,7 +45,8 @@ function printCatalog(opts = {}) {
   if (opts.limit) rows = rows.slice(0, Number(opts.limit));
   for (const p of rows) {
     const num = String(p.index).padStart(3, '0');
-    const built = fs.existsSync(path.join(planeDir(p.slug), 'out', `${p.slug}-3D.mp4`)) ? '✓' : ' ';
+    const outDir = path.join(planeDir(p.slug), 'out');
+    const built = (fs.existsSync(path.join(outDir, `${num}-${p.slug}-3D.mp4`)) || fs.existsSync(path.join(outDir, `${p.slug}-3D.mp4`))) ? '✓' : ' ';
     console.log(`[${num}] ${built} ${p.title.padEnd(22)} ${(p.type || '').padEnd(8)} ${(p.difficulty || '').padEnd(12)} ${p.slug}`);
   }
   console.log(`共 ${rows.length} / ${all.length} 架飞机（✓ 表示已生成 MP4）`);
@@ -184,7 +185,7 @@ Options:
     return;
   }
 
-  const { plane } = await catalog.resolveTarget(target);
+  const { plane, index: planeIndex } = await catalog.resolveTarget(target);
   const slug = plane.slug;
   const dir = planeDir(slug);
 
@@ -192,7 +193,7 @@ Options:
     fs.mkdirSync(dir, { recursive: true });
     await analyzePlane(plane, dir);
   } else if (cmd === 'script') {
-    await generateScript(plane, dir);
+    await generateScript(plane, dir, { index: planeIndex });
   } else if (cmd === 'voice') {
     await synthesizeLesson(dir, {
       provider: opts.voice || 'auto',

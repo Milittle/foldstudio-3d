@@ -70,7 +70,12 @@ function slugOf(input) {
   return (m ? m[1] : String(input)).toLowerCase().replace(/[^a-z0-9-]/g, '');
 }
 const planeDir = slug => path.join(PLANES, slug);
+function outputStem(spec, lesson) {
+  const idx = Number(lesson?.index);
+  const prefix = Number.isFinite(idx) && idx > 0 ? String(idx).padStart(3, '0') + '-' : '';
+  return `${prefix}${spec.slug}-3D`;
+}
 
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 
-module.exports = { ROOT, DATA, PLANES, readJSON, writeJSON, slugOf, planeDir, log, httpFetch };
+module.exports = { ROOT, DATA, PLANES, readJSON, writeJSON, slugOf, planeDir, outputStem, log, httpFetch };
