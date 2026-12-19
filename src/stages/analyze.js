@@ -2,7 +2,10 @@
 // Stage 1: Analyze a Foldable Flight plane's YouTube tutorial directly with Gemini
 // multimodal video understanding, compile into our declarative plane.json DSL,
 // and self-verify/self-repair against fold.js + verify.js.
+const fs = require('fs');
+const os = require('os');
 const path = require('path');
+const { execFileSync } = require('child_process');
 const { buildModel } = require('../engine/fold');
 const { verifyModel } = require('../engine/verify');
 const { writeJSON, log, httpFetch } = require('../util');
@@ -186,6 +189,50 @@ async function callGemini(contents, { model } = {}) {
   throw lastErr;
 }
 
+async function uploadVideoViaYtDlp(videoUrl, slug) {
+  const key = process.env.GEMINI_API_KEY;
+  if (!key) throw Error('GEMINI_API_KEY is not set');
+  const tmpFile = path.join(os.tmpdir(), `foldstudio-${slug}-${Date.now()}.mp4`);
+  try {
+    log('yt-dlp', `downloading ${slug} (<=480p)...`);
+    execFileSync('yt-dlp', [
+      '-q', '--no-warnings', '--no-playlist',
+      '-f', 'bestvideo[height<=480][ext=mp4]+bestaudio[ext=m4a]/best[height<=480][ext=mp4]/best[ext=mp4]/best',
+      '--merge-output-format', 'mp4',
+      '-o', tmpFile,
+      videoUrl,
+    ], { stdio: 'inherit' });
+    if (!fs.existsSync(tmpFile)) throw Error('yt-dlp did not produce ' + tmpFile);
+
+    const mb = (fs.statSync(tmpFile).size / 1048576).toFixed(1);
+    log('gemini-files', `uploading ${slug}.mp4 (${mb} MB)...`);
+    const uploadUrl = `https://generativelanguage.googleapis.com/upload/v1beta/files?uploadType=media&key=${encodeURIComponent(key)}`;
+    const out = execFileSync('curl', [
+      '-sS', '-L', '--http1.1', '-m', '300', '-X', 'POST',
+      '-H', 'Content-Type: video/mp4',
+      '--data-binary', '@' + tmpFile,
+      uploadUrl,
+    ], { encoding: 'utf8', maxBuffer: 10 * 1024 * 1024 });
+    const parsed = JSON.parse(out);
+    const file = parsed.file || parsed;
+    if (!file?.uri || !file?.name) throw Error('Gemini Files upload failed: ' + out.slice(0, 260));
+
+    let state = file.state;
+    for (let i = 0; i < 30 && state === 'PROCESSING'; i++) {
+      await new Promise(r => setTimeout(r, 3000));
+      const stRes = await httpFetch(`https://generativelanguage.googleapis.com/v1beta/${file.name}?key=${encodeURIComponent(key)}`, { timeoutSec: 30 });
+      const stData = stRes.json();
+      state = stData.state || stData.file?.state;
+      if (state === 'FAILED') throw Error('Gemini Files processing failed for ' + file.name);
+    }
+    if (state !== 'ACTIVE') throw Error(`Gemini Files unexpected state: ${state}`);
+    log('gemini-files', `ready ${file.name}`);
+    return { fileUri: file.uri, fileName: file.name };
+  } finally {
+    if (fs.existsSync(tmpFile)) fs.unlinkSync(tmpFile);
+  }
+}
+
 async function analyzePlane(plane, dir, { maxAttempts = 3 } = {}) {
   if (!plane.video) throw Error('Plane has no video URL: ' + plane.slug);
   log('analyze', plane.slug, '<-', plane.video);
@@ -211,47 +258,68 @@ Watch the video and produce the accurate plane.json for "${plane.title}".`;
     },
   ];
 
+  let uploaded = null;
   let lastError = null;
   let lastSpec = null;
-  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-    let spec;
-    if (attempt === 1 || !useOpenAIText()) {
-      log('analyze', `${plane.slug} attempt ${attempt}/${maxAttempts} (${MODEL})`);
-      spec = await callGemini(history);
-    } else {
-      const m = process.env.OPENAI_MODEL || 'glm-5.4';
-      log('analyze', `${plane.slug} repair ${attempt}/${maxAttempts} (openai:${m})`);
-      const repairPrompt = `${DSL_SPEC}\n\nPREVIOUS plane.json:\n${JSON.stringify(lastSpec, null, 1)}\n\nVALIDATION ERROR:\n${lastError}\n\nFix the exact step coordinates, move point, or layer filters so every fold selects real paper, preserves edge lengths, and produces valid wings. Return ONLY the full corrected plane.json.`;
-      spec = await callOpenAI([{ role: 'user', content: repairPrompt }]);
-    }
-    spec.slug = plane.slug;
-    spec.name = spec.name || plane.title;
-    spec.type = spec.type || plane.type || 'Glider';
-    lastSpec = spec;
-
-    try {
-      const model = buildModel(spec);
-      const report = verifyModel(model);
-      if (report.ok) {
-        writeJSON(path.join(dir, 'plane.json'), spec);
-        log('verified', plane.slug, JSON.stringify(report.stats));
-        return { spec, model, report };
+  try {
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      let spec;
+      if (attempt === 1 || !useOpenAIText()) {
+        log('analyze', `${plane.slug} attempt ${attempt}/${maxAttempts} (${MODEL})`);
+        try {
+          spec = await callGemini(history);
+        } catch (err) {
+          if (attempt === 1 && !uploaded && /HTTP 403|PERMISSION_DENIED/.test(err.message)) {
+            log('analyze', `${plane.slug} YouTube 403 -> falling back to yt-dlp + Gemini Files API`);
+            uploaded = await uploadVideoViaYtDlp(plane.video, plane.slug);
+            history[0].parts[0].fileData.fileUri = uploaded.fileUri;
+            spec = await callGemini(history);
+          } else {
+            throw err;
+          }
+        }
+      } else {
+        const m = process.env.OPENAI_MODEL || 'glm-5.4';
+        log('analyze', `${plane.slug} repair ${attempt}/${maxAttempts} (openai:${m})`);
+        const repairPrompt = `${DSL_SPEC}\n\nPREVIOUS plane.json:\n${JSON.stringify(lastSpec, null, 1)}\n\nVALIDATION ERROR:\n${lastError}\n\nFix the exact step coordinates, move point, or layer filters so every fold selects real paper, preserves edge lengths, and produces valid wings. Return ONLY the full corrected plane.json.`;
+        spec = await callOpenAI([{ role: 'user', content: repairPrompt }]);
       }
-      lastError = 'Geometric verification failed:\n' + report.errors.join('\n');
-    } catch (err) {
-      lastError = 'Model build failed:\n' + err.message;
-    }
+      spec.slug = plane.slug;
+      spec.name = spec.name || plane.title;
+      spec.type = spec.type || plane.type || 'Glider';
+      lastSpec = spec;
 
-    log('repair', plane.slug, lastError.split('\n')[0]);
-    history.push({ role: 'model', parts: [{ text: JSON.stringify(spec) }] });
-    history.push({
-      role: 'user',
-      parts: [{
-        text: `The JSON failed geometric validation:\n${lastError}\n\nFix the exact step coordinates, move point, or layer filters so every fold selects real paper, preserves edge lengths, and produces valid wings. Return the full corrected plane.json only.`,
-      }],
-    });
+      try {
+        const model = buildModel(spec);
+        const report = verifyModel(model);
+        if (report.ok) {
+          writeJSON(path.join(dir, 'plane.json'), spec);
+          log('verified', plane.slug, JSON.stringify(report.stats));
+          return { spec, model, report };
+        }
+        lastError = 'Geometric verification failed:\n' + report.errors.join('\n');
+      } catch (err) {
+        lastError = 'Model build failed:\n' + err.message;
+      }
+
+      log('repair', plane.slug, lastError.split('\n')[0]);
+      history.push({ role: 'model', parts: [{ text: JSON.stringify(spec) }] });
+      history.push({
+        role: 'user',
+        parts: [{
+          text: `The JSON failed geometric validation:\n${lastError}\n\nFix the exact step coordinates, move point, or layer filters so every fold selects real paper, preserves edge lengths, and produces valid wings. Return the full corrected plane.json only.`,
+        }],
+      });
+    }
+    throw Error(`Failed to build valid geometry for ${plane.slug} after ${maxAttempts} attempts: ${lastError}`);
+  } finally {
+    if (uploaded?.fileName && process.env.GEMINI_API_KEY) {
+      httpFetch(`https://generativelanguage.googleapis.com/v1beta/${uploaded.fileName}?key=${encodeURIComponent(process.env.GEMINI_API_KEY)}`, {
+        method: 'DELETE',
+        timeoutSec: 20,
+      }).catch(() => {});
+    }
   }
-  throw Error(`Failed to build valid geometry for ${plane.slug} after ${maxAttempts} attempts: ${lastError}`);
 }
 
 module.exports = { analyzePlane, callGemini, callOpenAI, callTextModel };
