@@ -69,7 +69,7 @@ node ff.js verify dagger    # 校验 plane.json 几何等距性
 - `src/render/`：通用 3D Canvas 渲染器、混音/纸声/字幕合成器 (`score.py`) 与交互式 HTML 打包器
 - `src/stages/`：目录抓取、Gemini 视频解析（带自修复循环）、中文脚本生成、双引擎语音合成
 - `test/`：折纸几何引擎测试与固定测试样本 (`test/fixtures/`)
-- `planes/<slug>/`：运行期生成的各架飞机中间产物与成品（已被 `.gitignore` 忽略）
+- `planes/<序号>-<slug>/`：运行期生成的各架飞机中间产物与成品（已被 `.gitignore` 忽略）
 
 ## License
 

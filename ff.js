@@ -45,7 +45,7 @@ function printCatalog(opts = {}) {
   if (opts.limit) rows = rows.slice(0, Number(opts.limit));
   for (const p of rows) {
     const num = String(p.index).padStart(3, '0');
-    const outDir = path.join(planeDir(p.slug), 'out');
+    const outDir = path.join(planeDir(p.slug, p.index), 'out');
     const built = (fs.existsSync(path.join(outDir, `${num}-${p.slug}-3D.mp4`)) || fs.existsSync(path.join(outDir, `${p.slug}-3D.mp4`))) ? '✓' : ' ';
     console.log(`[${num}] ${built} ${p.title.padEnd(22)} ${(p.type || '').padEnd(8)} ${(p.difficulty || '').padEnd(12)} ${p.slug}`);
   }
@@ -55,7 +55,7 @@ function printCatalog(opts = {}) {
 async function buildOne(target, opts) {
   const { plane, index: planeIndex } = typeof target === 'object' ? target : await catalog.resolveTarget(target);
   const slug = plane.slug;
-  const dir = planeDir(slug);
+  const dir = planeDir(slug, planeIndex);
   fs.mkdirSync(dir, { recursive: true });
 
   // Stage 1: Analyze video -> plane.json
@@ -187,7 +187,7 @@ Options:
 
   const { plane, index: planeIndex } = await catalog.resolveTarget(target);
   const slug = plane.slug;
-  const dir = planeDir(slug);
+  const dir = planeDir(slug, planeIndex);
 
   if (cmd === 'analyze') {
     fs.mkdirSync(dir, { recursive: true });

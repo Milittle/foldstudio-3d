@@ -69,7 +69,14 @@ function slugOf(input) {
   const m = String(input).match(/planes\/([a-z0-9-]+)/i);
   return (m ? m[1] : String(input)).toLowerCase().replace(/[^a-z0-9-]/g, '');
 }
-const planeDir = slug => path.join(PLANES, slug);
+function planeDir(slug, index) {
+  const idx = Number(index);
+  const prefix = Number.isFinite(idx) && idx > 0 ? String(idx).padStart(3, '0') + '-' : '';
+  const indexed = path.join(PLANES, `${prefix}${slug}`);
+  const legacy = path.join(PLANES, slug);
+  if (prefix && !fs.existsSync(indexed) && fs.existsSync(legacy)) return legacy;
+  return indexed;
+}
 function outputStem(spec, lesson) {
   const idx = Number(lesson?.index);
   const prefix = Number.isFinite(idx) && idx > 0 ? String(idx).padStart(3, '0') + '-' : '';
