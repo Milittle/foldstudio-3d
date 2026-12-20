@@ -62,23 +62,36 @@ ${stepSummary}
 4. 只输出纯 JSON，不要任何解释文字。
 `.trim();
 
-  log('script', spec.slug, 'generating lesson.json');
-  const lesson = await callTextModel(prompt);
-
-  // Validate that every shot id exists and every model step appears in order.
   const expectedIds = ['hero', 'ready', ...spec.steps.map(s => s.id), 'glide'];
-  const actualIds = [];
-  for (const ch of lesson.chapters || []) {
-    for (const row of ch[2] || []) actualIds.push(row[0]);
+  let lesson = null;
+  let actualIds = [];
+  let lastErr = null;
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    log('script', spec.slug, attempt === 1 ? 'generating lesson.json' : 'retrying lesson.json');
+    const req = attempt === 1
+      ? prompt
+      : `${prompt}\n\n上次生成的 JSON 校验失败：${lastErr}\n请严格只使用以下动作 ID（不得增删改名）：${expectedIds.join(', ')}`;
+    lesson = await callTextModel(req);
+    actualIds = [];
+    for (const ch of lesson.chapters || []) {
+      for (const row of ch[2] || []) {
+        actualIds.push(row[0]);
+        // Ensure every shot has non-empty narration text for TTS
+        const beats = Array.isArray(row[3]) ? row[3].filter(b => b && String(b[1] || '').trim()) : [];
+        if (!beats.length) row[3] = [[0.2, String(row[2] || '接着往下折。').trim(), 1.0]];
+        else row[3] = beats;
+      }
+    }
+    const missing = expectedIds.filter(id => !actualIds.includes(id));
+    const unknown = actualIds.filter(id => !expectedIds.includes(id));
+    if (!missing.length && !unknown.length) { lastErr = null; break; }
+    lastErr = [
+      missing.length ? 'missing step ids: ' + missing.join(', ') : '',
+      unknown.length ? 'unknown step ids: ' + unknown.join(', ') : '',
+    ].filter(Boolean).join('; ');
+    log('script', spec.slug, 'validation failed:', lastErr);
   }
-  const missing = expectedIds.filter(id => !actualIds.includes(id));
-  if (missing.length) {
-    throw Error('Generated lesson.json missing step ids: ' + missing.join(', '));
-  }
-  const unknown = actualIds.filter(id => !expectedIds.includes(id));
-  if (unknown.length) {
-    throw Error('Generated lesson.json has unknown step ids: ' + unknown.join(', '));
-  }
+  if (lastErr) throw Error('Generated lesson.json ' + lastErr);
 
   writeJSON(path.join(dir, 'lesson.json'), lesson);
   log('script', spec.slug, `${lesson.chapters.length} chapters, ${actualIds.length} shots -> lesson.json`);
