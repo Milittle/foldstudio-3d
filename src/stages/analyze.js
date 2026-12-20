@@ -16,11 +16,101 @@ const EXTRA_FALLBACKS = (process.env.GEMINI_FALLBACK_MODELS || 'gemini-3.8-flash
 const FALLBACK_MODELS = [MODEL, ...EXTRA_FALLBACKS].filter((v, i, a) => a.indexOf(v) === i);
 const THINKING_LEVEL = process.env.GEMINI_THINKING_LEVEL || 'low';
 
-function useOpenAIText() {
+function extractJson(text) {
+  const s = String(text || '').trim();
+  const fenced = s.match(/```(?:json)?\s*([\s\S]*?)\s*```/i);
+  const body = (fenced ? fenced[1] : s).trim();
+  const tryParse = raw => {
+    try { return JSON.parse(raw); } catch (_) {
+      const start = raw.indexOf('{');
+      const end = raw.lastIndexOf('}');
+      if (start >= 0 && end > start) return JSON.parse(raw.slice(start, end + 1));
+      throw _;
+    }
+  };
+  try { return tryParse(body); } catch (firstErr) {
+    // Repair unquoted algebraic coordinate expressions like [-h, H/2] -> ["-h", "H/2"]
+    const fixed = body
+      .replace(/,\s*([}\]])/g, '$1')
+      .replace(/([\[,]\s*)(-?[a-zA-Z_][a-zA-Z0-9_.\s*\/+\-()]*?)(\s*[,\]])/g, (m, pre, expr, post) => {
+        const t = expr.trim();
+        if (/^(true|false|null)$/.test(t)) return m;
+        return `${pre}"${t}"${post}`;
+      });
+    try { return tryParse(fixed); } catch (_) {
+      throw firstErr;
+    }
+  }
+}
+
+function getVideoProvider() {
+  const mode = (process.env.VIDEO_PROVIDER || 'gemini').toLowerCase();
+  if (mode === 'stepfun') return 'stepfun';
+  if (mode === 'auto') return process.env.STEPFUN_API_KEY ? 'stepfun' : 'gemini';
+  return 'gemini';
+}
+
+function getTextProvider() {
   const mode = (process.env.TEXT_PROVIDER || 'auto').toLowerCase();
-  if (mode === 'gemini') return false;
-  if (mode === 'openai') return true;
-  return !!process.env.OPENAI_API_KEY;
+  if (mode === 'stepfun' || mode === 'openai' || mode === 'gemini') return mode;
+  if (process.env.VIDEO_PROVIDER === 'stepfun' && process.env.STEPFUN_API_KEY) return 'stepfun';
+  if (process.env.OPENAI_API_KEY) return 'openai';
+  return 'gemini';
+}
+
+function useOpenAIText() {
+  return getTextProvider() === 'openai';
+}
+
+async function callStepFunChat(messages, { models, reasoningEffort, timeoutSec = 240 } = {}) {
+  const key = process.env.STEPFUN_API_KEY;
+  if (!key) throw Error('STEPFUN_API_KEY is not set');
+  const usePlan = process.env.STEPFUN_USE_STEP_PLAN !== '0';
+  const base = (process.env.STEPFUN_BASE_URL || (usePlan
+    ? 'https://api.stepfun.com/step_plan/v1'
+    : 'https://api.stepfun.com/v1')).replace(/\/+$/, '');
+  const url = `${base}/chat/completions`;
+  const list = (models && models.length ? models : [process.env.STEPFUN_VIDEO_MODEL || 'step-3.7-flash'])
+    .filter((v, i, a) => v && a.indexOf(v) === i);
+  const effort = reasoningEffort || process.env.STEPFUN_REASONING_EFFORT || 'low';
+  let lastErr = null;
+  for (const m of list) {
+    for (let retry = 1; retry <= 2; retry++) {
+      let res, data;
+      try {
+        const payload = { model: m, messages, temperature: 0.2, response_format: { type: 'json_object' } };
+        if (effort && /^step-(3\.7|5)/.test(m)) payload.reasoning_effort = effort;
+        res = await httpFetch(url, {
+          method: 'POST',
+          headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          timeoutSec,
+        });
+        data = res.json();
+      } catch (netErr) {
+        lastErr = Error(`StepFun (${m}) network error: ${netErr.message}`);
+        log('stepfun retry', `${m} (${netErr.message.slice(0, 60)})`, 'wait 3s');
+        await new Promise(r => setTimeout(r, 3000));
+        continue;
+      }
+      if (res.ok && !data.error) {
+        const text = data.choices?.[0]?.message?.content;
+        if (!text) throw Error('Empty response from StepFun ' + m);
+        return extractJson(text);
+      }
+      const code = data.error?.code || res.status;
+      lastErr = Error(`StepFun (${m}) HTTP ${code}: ` + JSON.stringify(data.error || data).slice(0, 260));
+      if (code === 429 || code === 500 || code === 503) {
+        const wait = code === 429 ? retry * 6000 : retry * 3000;
+        log('stepfun retry', `${m} (${code})`, `wait ${wait / 1000}s`);
+        await new Promise(r => setTimeout(r, wait));
+        continue;
+      }
+      break;
+    }
+    if (list.length > 1) log('stepfun fallback', `switching from ${m}...`);
+  }
+  throw lastErr;
 }
 
 async function callOpenAI(messages, { model } = {}) {
@@ -69,7 +159,13 @@ async function callOpenAI(messages, { model } = {}) {
 }
 
 async function callTextModel(prompt) {
-  if (useOpenAIText()) {
+  const provider = getTextProvider();
+  if (provider === 'stepfun') {
+    const m = process.env.STEPFUN_TEXT_MODEL || process.env.STEPFUN_VIDEO_MODEL || 'step-3.7-flash';
+    log('text', `provider=stepfun model=${m}`);
+    return callStepFunChat([{ role: 'user', content: prompt }], { models: [m], timeoutSec: 120 });
+  }
+  if (provider === 'openai') {
     const m = process.env.OPENAI_MODEL || 'glm-5.4';
     log('text', `provider=openai model=${m}`);
     return callOpenAI([{ role: 'user', content: prompt }]);
@@ -233,9 +329,50 @@ async function uploadVideoViaYtDlp(videoUrl, slug) {
   }
 }
 
+function downloadVideoBase64(videoUrl, slug) {
+  const stamp = Date.now();
+  const rawFile = path.join(os.tmpdir(), `foldstudio-${slug}-${stamp}.mp4`);
+  const slimFile = path.join(os.tmpdir(), `foldstudio-${slug}-${stamp}-slim.mp4`);
+  try {
+    const tm = String(videoUrl).match(/[?&]t=(\d+)/);
+    const startSec = tm ? Number(tm[1]) : 0;
+    const dlArgs = [
+      '-q', '--no-warnings', '--no-playlist',
+      '-f', 'bestvideo[height<=360][ext=mp4]+bestaudio[ext=m4a]/best[height<=360][ext=mp4]/best[height<=480][ext=mp4]/best[ext=mp4]/best',
+      '--merge-output-format', 'mp4',
+      '-o', rawFile,
+    ];
+    if (startSec > 0) dlArgs.push('--download-sections', `*${startSec}-${startSec + 480}`);
+    dlArgs.push(videoUrl);
+    log('yt-dlp', `downloading ${slug} (<=360p${startSec ? `, from ${startSec}s` : ''})...`);
+    execFileSync('yt-dlp', dlArgs, { stdio: 'inherit' });
+    if (!fs.existsSync(rawFile)) throw Error('yt-dlp did not produce ' + rawFile);
+
+    let target = rawFile;
+    const rawMb = fs.statSync(rawFile).size / 1048576;
+    if (rawMb > 12) {
+      log('ffmpeg', `compressing ${slug}.mp4 (${rawMb.toFixed(1)} MB -> 360p 2fps)...`);
+      execFileSync('ffmpeg', [
+        '-y', '-v', 'error', '-i', rawFile,
+        '-vf', 'scale=-2:360', '-r', '2',
+        '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '28',
+        '-an', '-movflags', '+faststart', slimFile,
+      ], { stdio: 'inherit' });
+      target = slimFile;
+    }
+    const finalMb = (fs.statSync(target).size / 1048576).toFixed(1);
+    log('stepfun-video', `prepared ${slug}.mp4 (${finalMb} MB)`);
+    return 'data:video/mp4;base64,' + fs.readFileSync(target).toString('base64');
+  } finally {
+    if (fs.existsSync(rawFile)) fs.unlinkSync(rawFile);
+    if (fs.existsSync(slimFile)) fs.unlinkSync(slimFile);
+  }
+}
+
 async function analyzePlane(plane, dir, { maxAttempts = 3 } = {}) {
   if (!plane.video) throw Error('Plane has no video URL: ' + plane.slug);
-  log('analyze', plane.slug, '<-', plane.video);
+  const videoProvider = getVideoProvider();
+  log('analyze', plane.slug, `provider=${videoProvider}`, '<-', plane.video);
 
   const userPrompt = `${DSL_SPEC}
 
@@ -247,6 +384,56 @@ PLANE METADATA:
 - paper: ${plane.paper?.a4 ? 'A4 [210, 297]' : 'US Letter [216, 279]'}
 
 Watch the video and produce the accurate plane.json for "${plane.title}".`;
+
+  if (videoProvider === 'stepfun') {
+    const primary = process.env.STEPFUN_VIDEO_MODEL || 'step-3.7-flash';
+    const extras = (process.env.STEPFUN_VIDEO_FALLBACK_MODELS || 'step-5')
+      .split(',').map(s => s.trim()).filter(Boolean);
+    const models = [primary, ...extras];
+    const dataUri = downloadVideoBase64(plane.video, plane.slug);
+
+    let lastError = null;
+    let lastSpec = null;
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      let spec;
+      if (attempt === 1) {
+        log('analyze', `${plane.slug} attempt ${attempt}/${maxAttempts} (stepfun:${primary})`);
+        spec = await callStepFunChat([
+          {
+            role: 'user',
+            content: [
+              { type: 'video_url', video_url: { url: dataUri } },
+              { type: 'text', text: userPrompt },
+            ],
+          },
+        ], { models, timeoutSec: 240 });
+      } else {
+        const textModel = process.env.STEPFUN_TEXT_MODEL || primary;
+        log('analyze', `${plane.slug} repair ${attempt}/${maxAttempts} (stepfun:${textModel})`);
+        const repairPrompt = `${DSL_SPEC}\n\nPREVIOUS plane.json:\n${JSON.stringify(lastSpec, null, 1)}\n\nVALIDATION ERROR:\n${lastError}\n\nFix the exact step coordinates, move point, or layer filters so every fold selects real paper, preserves edge lengths, and produces valid wings. Return ONLY the full corrected plane.json.`;
+        spec = await callStepFunChat([{ role: 'user', content: repairPrompt }], { models: [textModel, ...models], timeoutSec: 120 });
+      }
+      spec.slug = plane.slug;
+      spec.name = spec.name || plane.title;
+      spec.type = spec.type || plane.type || 'Glider';
+      lastSpec = spec;
+
+      try {
+        const model = buildModel(spec);
+        const report = verifyModel(model);
+        if (report.ok) {
+          writeJSON(path.join(dir, 'plane.json'), spec);
+          log('verified', plane.slug, JSON.stringify(report.stats));
+          return { spec, model, report };
+        }
+        lastError = 'Geometric verification failed:\n' + report.errors.join('\n');
+      } catch (err) {
+        lastError = 'Model build failed:\n' + err.message;
+      }
+      log('repair', plane.slug, lastError.split('\n')[0]);
+    }
+    throw Error(`Failed to build valid geometry for ${plane.slug} after ${maxAttempts} attempts: ${lastError}`);
+  }
 
   const history = [
     {
@@ -322,4 +509,4 @@ Watch the video and produce the accurate plane.json for "${plane.title}".`;
   }
 }
 
-module.exports = { analyzePlane, callGemini, callOpenAI, callTextModel };
+module.exports = { analyzePlane, callGemini, callOpenAI, callStepFunChat, callTextModel };

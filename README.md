@@ -7,7 +7,8 @@
 - **Node.js** `>= 22`
 - **Python 3**（用于混音、纸声 Foley 与字幕/章节合成，依赖 `numpy`、`scipy`）
 - **FFmpeg**（用于音频编码与视频帧合成，需在 `PATH` 中可用）
-- **curl**（仅在使用 `HTTP_PROXY` / `HTTPS_PROXY` 代理时需要）
+- **yt-dlp**（使用 `VIDEO_PROVIDER=stepfun` 或 Gemini 遇到 Unlisted 视频兜底时需要）
+- **curl**（仅在使用 `HTTP_PROXY` / `HTTPS_PROXY` 代理或上传视频时需要）
 
 ## 安装与配置
 
@@ -25,8 +26,10 @@ npm test
 
 ## 模型与语音选型说明
 
-- **视频多模态解析**：使用 Google Gemini（`GEMINI_API_KEY`），直接理解 YouTube 折纸教学视频并输出声明式 `plane.json`。
-- **文本推理（几何自修复 + 中文教学脚本）**：支持 `TEXT_PROVIDER=auto`（默认，配置了 `OPENAI_API_KEY` 时自动走 OpenAI 兼容接口，如智谱 Coding Plan `glm-5.4`；未配置时回退 Gemini）。
+- **视频多模态解析（`VIDEO_PROVIDER=stepfun | gemini`）**：
+  - **`stepfun`（推荐）**：通过 `yt-dlp` 拉取紧凑视频片段并调用阶跃星辰 Step Plan 的 `step-3.7-flash` / `step-5` 多模态模型，免消耗 Gemini 视频 token；
+  - **`gemini`**：直传 YouTube URL 给 Gemini（遇到 Unlisted 视频 403 时自动回退 `yt-dlp + Gemini Files API`）。
+- **文本推理（几何自修复 + 中文教学脚本，`TEXT_PROVIDER=stepfun | openai | gemini | auto`）**：支持直接复用 StepFun `step-3.7-flash` / `step-5`、OpenAI 兼容接口或 Gemini。
 - **语音合成（`--voice auto` 默认优先 StepFun，未配置时自动回退 Gemini）**：
   1. **首选：阶跃星辰 StepFun TTS**
      - 支持 `instruction` 自然语言语气指导与增强文本规范化；
