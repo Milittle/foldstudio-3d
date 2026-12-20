@@ -338,7 +338,7 @@ function downloadVideoBase64(videoUrl, slug) {
     const startSec = tm ? Number(tm[1]) : 0;
     const dlArgs = [
       '-q', '--no-warnings', '--no-playlist',
-      '-f', 'bestvideo[height<=360][ext=mp4]+bestaudio[ext=m4a]/best[height<=360][ext=mp4]/best[height<=480][ext=mp4]/best[ext=mp4]/best',
+      '-f', '18/bestvideo[height<=360][protocol^=m3u8][ext=mp4]/230/229/bestvideo[height<=360][ext=mp4]/best[height<=480]/best',
       '--merge-output-format', 'mp4',
       '-o', rawFile,
     ];
@@ -392,12 +392,13 @@ Watch the video and produce the accurate plane.json for "${plane.title}".`;
     const models = [primary, ...extras];
     const dataUri = downloadVideoBase64(plane.video, plane.slug);
 
+    const totalAttempts = Math.max(maxAttempts, 4);
     let lastError = null;
     let lastSpec = null;
-    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    for (let attempt = 1; attempt <= totalAttempts; attempt++) {
       let spec;
       if (attempt === 1) {
-        log('analyze', `${plane.slug} attempt ${attempt}/${maxAttempts} (stepfun:${primary})`);
+        log('analyze', `${plane.slug} attempt ${attempt}/${totalAttempts} (stepfun:${primary})`);
         spec = await callStepFunChat([
           {
             role: 'user',
@@ -408,10 +409,11 @@ Watch the video and produce the accurate plane.json for "${plane.title}".`;
           },
         ], { models, timeoutSec: 240 });
       } else {
-        const textModel = process.env.STEPFUN_TEXT_MODEL || primary;
-        log('analyze', `${plane.slug} repair ${attempt}/${maxAttempts} (stepfun:${textModel})`);
+        const repairModel = attempt >= 2 && extras.length ? extras[0] : (process.env.STEPFUN_TEXT_MODEL || primary);
+        const effort = attempt >= 3 ? 'high' : 'medium';
+        log('analyze', `${plane.slug} repair ${attempt}/${totalAttempts} (stepfun:${repairModel}, effort=${effort})`);
         const repairPrompt = `${DSL_SPEC}\n\nPREVIOUS plane.json:\n${JSON.stringify(lastSpec, null, 1)}\n\nVALIDATION ERROR:\n${lastError}\n\nFix the exact step coordinates, move point, or layer filters so every fold selects real paper, preserves edge lengths, and produces valid wings. Return ONLY the full corrected plane.json.`;
-        spec = await callStepFunChat([{ role: 'user', content: repairPrompt }], { models: [textModel, ...models], timeoutSec: 120 });
+        spec = await callStepFunChat([{ role: 'user', content: repairPrompt }], { models: [repairModel, ...models], reasoningEffort: effort, timeoutSec: 180 });
       }
       spec.slug = plane.slug;
       spec.name = spec.name || plane.title;

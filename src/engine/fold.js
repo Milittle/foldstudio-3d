@@ -151,8 +151,22 @@ function buildModel(spec) {
       if (stay) fixed.push(stay);
       if (move) flap.push({ ...move, tags: { ...move.tags, [s.id]: true } });
     }
-    if (!flap.length) throw new ModelError(s.id, 'fold selects no paper (check line, move point and layer filter)');
-    if (!fixed.length) throw new ModelError(s.id, 'fold moves all the paper; the move point is on the wrong side');
+    if (!flap.length || !fixed.length) {
+      const elig = input.filter(filter);
+      let info = 'no eligible faces';
+      if (elig.length) {
+        let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+        for (const f of elig) for (const p of f.p) {
+          if (p[0] < x0) x0 = p[0]; if (p[0] > x1) x1 = p[0];
+          if (p[1] < y0) y0 = p[1]; if (p[1] > y1) y1 = p[1];
+        }
+        info = `eligible paper bounds x=[${x0.toFixed(1)}..${x1.toFixed(1)}], y=[${y0.toFixed(1)}..${y1.toFixed(1)}]`;
+      }
+      const msg = !flap.length
+        ? 'fold selects no paper (check line, move point and layer filter)'
+        : 'fold moves all the paper; the move point is on the wrong side';
+      throw new ModelError(s.id, `${msg} (line=[${A.map(n => n.toFixed(1))}]->[${B.map(n => n.toFixed(1))}], ${info})`);
+    }
     const sample = fraction => {
       const angle = dir * front * PI * fraction;
       let part = flap.map(f => ({ ...mapFace(f, p => turn(p, A, B, angle)), motion: front, side: f.side * (fraction > 0.5 ? -1 : 1) }));
